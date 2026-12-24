@@ -1,0 +1,1754 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Две юрты · Планировщик</title>
+<meta name="planner-version" content="2.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#146252">
+
+<style>
+*{box-sizing:border-box} :root{--ink:#1f3834;--muted:#607470;--line:#dce3dd;--paper:#fffefa;--green:#146252;--hi:#e4f1ea;--gold:#ab5528;--l:221px;--r:252px}
+body{margin:0;color:var(--ink);font:14px/1.45 'Segoe UI',Arial,sans-serif;overflow:hidden;background:#f6f7f3}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;background:transparent;border:1px solid transparent;border-radius:8px;min-height:34px;padding:6px 10px;font-weight:550;transition:background .12s}button:hover{background:#edf1ea}button:disabled{opacity:.34;pointer-events:none}button.active,.active{background:var(--hi);color:var(--green)}button.primary{background:var(--green);color:white;padding:8px 15px}button.primary:hover{background:#10493d}.ic{width:18px;height:18px;flex:none;vertical-align:middle}input,select,textarea{min-width:0;background:#fff;border:1px solid #d5dfd9;padding:8px;border-radius:7px;width:100%;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 2px var(--hi)}textarea{resize:vertical}input[type=checkbox]{width:auto;accent-color:var(--green)}input[type=color]{height:37px;padding:4px}h2,h3,p{margin:0}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:14px}.hint,small{font-size:12px;color:var(--muted);font-weight:400}.hint{line-height:1.55}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.35px;font-weight:700;color:var(--muted)}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;border-bottom:1px solid var(--line);background:var(--paper);z-index:10;position:relative}
+.row,.line,.tabs,.bar,.pack{display:flex;align-items:center;gap:7px}.line{justify-content:space-between}.logo{background:#154f45;color:#fff4d8;width:41px;height:41px;border-radius:12px;display:grid;place-items:center;flex:none}.title{padding-left:6px}.title input{display:block;border:0;padding:0;font-size:17px;font-weight:650;letter-spacing:-.3px;background:transparent;width:205px;text-overflow:ellipsis}.title small{display:block;font-size:11px;max-width:221px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tabs{background:#edf0eb;padding:4px;gap:2px;border-radius:11px}.tabs button{color:#5d7169;padding:6px 17px}.tabs .active{color:#124f42;background:white;box-shadow:0 1px 5px #142b2417}.sep{height:22px;border-left:1px solid var(--line);margin:0 3px}.ico{width:34px;height:34px;padding:0}.out{border-color:var(--line);background:var(--paper)}.red{color:#a44934}
+main{height:calc(100vh - 68px);display:grid;grid-template-columns:var(--l) minmax(0,1fr) var(--r)}aside{overflow:auto;scrollbar-width:thin;background:var(--paper);border-right:1px solid var(--line)}#info{border-right:none;border-left:1px solid var(--line)}.sec{padding:17px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}.sec:last-child{border-bottom:0}.search{position:relative}.search .ic{position:absolute;left:10px;top:10px;color:var(--muted)}.search input{padding-left:34px;background:#fafbf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{font-size:12px;font-weight:500;line-height:1.2;flex-direction:column;white-space:normal;min-height:81px;padding:6px 3px 8px;gap:4px;background:#f8f8f3;border:1px solid #e6e9e1;cursor:grab}.tile:hover{background:#f1f6ee;border-color:#96b6a8}.tile svg{width:62px;height:42px;overflow:visible}.catalog{padding:0 14px 14px}summary{cursor:pointer;list-style:none;padding:14px 1px 11px;font-weight:600;display:flex;align-items:center;justify-content:space-between}summary:after{content:'+';font-size:16px;color:#527167}details[open] summary:after{content:'−'}details{border-bottom:1px solid #e4e9e2;padding-bottom:5px}details[open]{padding-bottom:14px}.tag{border-radius:5px;padding:3px 7px;background:#edf2eb;font:600 11px 'Segoe UI';color:#557167}
+#work{position:relative;overflow:hidden;min-width:0;isolation:isolate;background:#f4f4ef}#board,#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;outline:none}#board text{user-select:none}#board [data-id]{cursor:move}#board [data-id]:hover{filter:brightness(.93)}.float{position:absolute;display:flex;align-items:center;gap:3px;padding:5px;background:#fffefbf7;box-shadow:0 3px 14px #1e3c3211,0 1px 3px #1e3c320b;border:1px solid #dce1db;border-radius:12px}.top{top:15px;left:50%;transform:translateX(-50%)}.bot{bottom:42px;right:14px}.bl{left:14px;bottom:42px}.float button{padding:6px 9px;font-size:13px}.float .active{background:var(--green);color:white}.float select{border:0;padding:6px;background:transparent;max-width:182px}.foot{position:absolute;bottom:0;left:0;right:0;height:30px;font-size:12px;display:flex;padding:0 14px;gap:8px;justify-content:space-between;align-items:center;background:#fffefbec;border-top:1px solid var(--line);color:#516762;overflow:hidden;white-space:nowrap}.foot span:first-child{overflow:hidden;text-overflow:ellipsis}.sec label{font-size:12px;color:var(--muted);display:block}.sec label input,.sec label select,.sec label textarea{font-size:14px;font-weight:500;color:var(--ink);margin-top:4px}.sec label input[type=checkbox]{margin-right:6px}.area{display:grid;grid-template-columns:1fr auto;gap:8px 4px;font-size:13px}.area b{font-variant-numeric:tabular-nums;font-weight:600}.swatch{min-height:22px;width:22px;height:22px;border:2px solid #ffffff99;box-shadow:0 0 0 1px #0001;border-radius:50%;padding:0}.swatch:hover{outline:2px solid var(--ink)}.pad{padding:10px 12px;border-radius:9px;background:#f0f4ed;color:#36594e;font-size:12.5px}.warn{background:#fbf0e2;color:#93501c}.menu{display:none;position:absolute;right:14px;top:58px;background:var(--paper);box-shadow:0 4px 26px #16292223;padding:7px;border-radius:12px;min-width:220px;border:1px solid var(--line)}.menu.on{display:grid}.menu button{justify-content:flex-start}.menu .sep{height:1px;border-top:1px solid var(--line);margin:4px}#toast{position:absolute;bottom:101px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:10px;padding:12px 19px;z-index:8;pointer-events:none;width:max-content;max-width:90%;box-shadow:0 6px 24px #15322821}dialog{border:none;border-radius:18px;box-shadow:0 10px 55px #14262329;padding:24px;width:min(600px,90vw);color:var(--ink);background:var(--paper)}dialog::backdrop{background:#10231f66}dialog p{margin:15px 0}dialog h3{margin-top:19px;color:var(--green)}kbd{background:#eff1eb;border-radius:4px;padding:1px 5px}.full main{grid-template-columns:0 1fr 0}.full aside{visibility:hidden}.full .wide{display:inline}#collapse{position:absolute;right:12px;top:16px;background:white;box-shadow:0 1px 5px #0001}.num{font-variant-numeric:tabular-nums}#gl{cursor:grab}#gl:active{cursor:grabbing}.off,[hidden]{display:none!important}.pack{gap:3px}.grow{flex:1}
+@media(max-width:1300px){:root{--l:195px;--r:227px}.sec{padding:14px 12px}.float .wide{display:none}.tabs button{padding:6px 11px}.catalog{padding:0 11px 12px}.tile{font-size:11.5px}.area{font-size:12px}}
+@media(max-width:1090px){:root{--l:170px;--r:212px}header{padding:0 10px;gap:4px}.title input,.title small{width:158px}.pack{gap:1px}.tabs button{padding:6px 9px}.pack .wide{display:none}.tile svg{width:50px}.grid{gap:5px}.bl{left:6px}.bot{right:6px}.float button{padding:5px 6px}.logo{width:33px;height:36px}.float select{max-width:150px}}@media(max-width:910px){:root{--l:0px;--r:210px}#library{display:none}.tabs .ic,.title small,.logo{display:none}.title input{width:121px}#collapse{top:76px}.bl{bottom:99px}}
+.view3:not(.full) main{grid-template-columns:0 1fr var(--r)}.view3 #library{visibility:hidden}.view3 .sec .wide{display:inline}.view3 .sec button{font-size:13px}.view3 .sec button .ic{width:15px}.sec .grid>*{min-width:0}.sec .out{padding:6px 7px}.sec button{font-size:13px}
+.changes{display:grid;gap:8px;margin-top:12px}.change{text-align:left;white-space:normal;display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fafbf8;font-size:13px}.change small{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}#help{max-height:85vh}#help>.line:first-child{position:sticky;top:-24px;background:var(--paper);padding:12px 0;z-index:2}
+
+.readings{display:flex;align-items:center;gap:3px;border-left:1px solid var(--line);margin-left:3px;padding-left:5px}
+.readings button{display:flex;gap:6px}.readings button:before{content:'';border:1.5px solid #8a9b91;width:11px;height:11px;border-radius:4px;line-height:11px;font-size:10px;font-weight:700}
+.readings .active:before{content:'✓';background:white;border-color:white;color:var(--green)}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:5px}.totals button{min-width:0;display:block;text-align:left;background:#e8f1e9;padding:9px 7px}.totals button:hover{background:#d7e9dd}
+.totals span{font-size:11.5px;font-weight:500;display:block}.totals strong{font-size:17px;color:#145342;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.metricList,#liveRooms{display:grid;gap:2px}.metric{display:flex;width:100%;text-align:left;justify-content:space-between;font-size:13px;font-weight:500;padding:5px 3px;border-bottom:1px solid #e8eee8;border-radius:5px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}.metric small{display:block;font-size:11.5px;white-space:nowrap;margin-top:3px}.metric b{font-variant-numeric:tabular-nums;color:#195c4b;align-self:flex-start}.metricList .metric:last-child{border-bottom:0}
+@media(max-width:1250px){.totals span{font-size:10.8px}.totals strong{font-size:15px}.readings button{font-size:12px}.menu .wide{display:inline}}@media(max-width:1000px){.readings button:before{display:none}.float .readings button{padding:5px}.float.top{left:46%}}@media(max-width:760px){.readings{position:absolute;top:50px;background:#fff;border-radius:8px;left:0}}
+.float .shotBtn{background:#e2f1e9;color:#125541;font-weight:650}.float .shotBtn:hover{background:#c9e6d9}.float .shotBtn .wide,.menu .wide{display:inline}
+.nameLine{display:flex;align-items:center;gap:6px;max-width:215px}.nameLine #pname{width:153px;flex:1}.nameLine button{padding:1px 7px;min-height:21px;font-size:12px;line-height:1.35;background:#e5eee7;color:#105443;border-radius:6px;font-weight:650}.nameLine button:hover{background:#d1e8db}
+#releaseList article{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+#releaseList aside{display:flex;align-items:center;gap:10px;background:transparent;border:0;visibility:visible}
+#releaseList .number{font-size:17px;font-weight:700;color:var(--green)}#releaseList time{font-size:12px;color:var(--muted)}
+#releaseList h2{margin:5px 0 8px;font-size:17px}#releaseList ul{padding-left:19px;margin:0}#releaseList li{margin-top:5px}
+@media(max-width:1090px){.nameLine{max-width:157px}}
+#info .fold{gap:10px;padding-block:13px}
+#info .fold:has(.foldBody[hidden]){padding-block:9px}
+.foldBody{display:flex;flex-direction:column;gap:11px}
+.foldLine{display:flex;gap:8px;align-items:center}
+.foldLine h2,.foldLine h3{margin:0;flex:1;min-width:0}
+#info .foldBtn{width:100%;display:flex;justify-content:flex-start;border:0;min-height:29px;font:inherit;letter-spacing:inherit;padding:2px 0;gap:9px;text-align:left;background:none}
+#info .foldBtn:hover{color:#116c56}
+.foldBtn:after,#catalog summary:after{content:"";width:6px;height:6px;flex:none;border:solid #617971;border-width:0 1.7px 1.7px 0;transform:rotate(-45deg);margin:0 5px 0 auto;transition:transform .12s}
+.foldBtn[aria-expanded=true]:after,#catalog details[open] summary:after{transform:rotate(45deg);margin-bottom:4px}
+#info .foldBtn:focus-visible,#info .out:focus-visible,#catalog summary:focus-visible{outline:2px solid #28785f;outline-offset:2px}
+#info .foldLine .ico{min-height:26px;height:26px;width:26px}
+#info .area{font-size:14px;row-gap:7px}
+#info .area b{font-weight:550}
+#info .navViews{gap:8px}
+#info .navViews button{font-size:14px;font-weight:500;min-height:35px}
+#info [data-ac="focus-all"]{grid-column:1/-1}
+#info button.out[aria-pressed="true"]{background:#e2e5e5;border-color:#bdc4c4;color:#213532;font-weight:650}
+#info button.out[aria-pressed="false"]:hover{background:#f1f3f2}
+#info .totals button{min-height:60px;padding:8px}
+#info .totals strong{margin-top:1px}
+.foldLine:has([aria-expanded=true]) .roomCount,.foldLine:has([aria-expanded=false]) .roomUnit{display:none}#info .metricList{min-width:0}
+#menu{max-height:calc(100vh - 74px);overflow-y:auto}
+#menu button{min-height:32px;padding:5px 9px}
+@media(max-width:1090px){#info .navViews button,#info .area{font-size:13px}#info .totals button{padding:7px 5px}}
+
+
+#info .groupBtn .wide,#info .listGroup .wide{display:inline}
+#info .listGroup{justify-content:flex-start;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.listGroup .ic{flex:none}
+.selectionTitle,.selectionSize{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.selectionTitle strong{font-size:17px}
+.selectionSize{font-size:12px;color:#51665e}.selectionSize b{color:#193d35}
+.setName{font-size:13px;border-left:3px solid #aac9bc;padding-left:9px;overflow-wrap:anywhere}
+#info .groupBtn{width:100%;padding:7px 4px;white-space:normal}
+#info .groupBtn .ic{width:16px;flex:none}
+#tools [data-ac="tool-box"]{padding-inline:7px}
+#tools [data-ac="tool-box"] .wide{display:none}
+@media(min-width:1480px){#tools [data-ac="tool-box"] .wide{display:inline}}
+@media(max-width:1410px){#tools [data-ac="tool-note"] .wide{display:none}}
+@media(max-width:1130px){#tools .readings button:before{display:none}}
+#layers .compareToggle{padding:6px 10px;gap:6px;color:#365b83}
+#layers .compareToggle.active{background:#365e88;color:#fff}
+#layers .compareToggle .wide{display:inline}
+#layers .compareToggle .ic{width:17px}
+@media(max-width:1060px){#layers .compareToggle .wide{display:none}}
+.compareSettings{border-top:1px solid #e0e6df;padding-top:10px;display:grid;gap:8px;min-width:0}
+.compareCheck,.opacityLabel,.overlayKey{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#info .compareCheck label{font-size:13px;font-weight:600;color:#2d4960;cursor:pointer}
+#info .compareCheck kbd{font-size:11px}
+#overlayOptions{display:grid;gap:8px;padding:10px;background:#eff4f8;border-radius:9px}
+#info .opacityLabel{display:flex;align-items:center;color:#384f63;cursor:pointer}
+#opacityValue{font-weight:600;font-variant-numeric:tabular-nums}
+#info #transparency{padding:0;margin:0;height:16px;accent-color:#365e88;cursor:pointer}
+.overlayKey,#changeTally,#referenceInfo{font-size:11px;color:#50657b;line-height:1.55}
+.overlayKey span{display:flex;align-items:center;gap:4px}
+.overlayKey span:before{content:'';width:14px;height:9px;border-radius:2px;border:1.5px dashed #315f93;background:#315f9319}
+.overlayKey span+span:before{border:1.5px solid #08795d;background:#08795d22}
+#info .pinPlan{font-size:12px;white-space:normal;line-height:1.3}
+#info .resetRef{font-size:12px;color:#275c91;white-space:normal;min-height:26px;padding:3px}
+#areaCompare{padding:13px 15px;background:#f7fafb;border-bottom:1px solid var(--line)}
+#areaCompare[hidden]{display:none}
+.diffHeader{color:#2b4c6b;font-size:13px;font-weight:650;margin-bottom:8px}
+.diffTable{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.diffTable th,.diffTable td{text-align:right;font-weight:500;padding:2px 1px}
+.diffTable th:first-child,.diffTable td:first-child{text-align:left}
+.diffTable thead th{color:#597083;font-size:11px}
+.diffTable tbody th{border-top:1px solid #dae4e9;padding-top:7px;overflow-wrap:anywhere;font-weight:600}
+.diffTable tbody td{padding-bottom:6px}
+#info .plus{color:#096746;font-weight:700}
+#info .minus{color:#ac352a;font-weight:700}
+#info .deltaTag{display:block;font-size:11.5px;text-align:right;white-space:nowrap;margin-top:3px}
+#info .foldBody .compareSettings:first-child{border-top:0;padding-top:0}
+#originalLayer,#originalLayer *{pointer-events:none}
+
+
+#dock,#spotsBar,#walkPad,#touchTip{display:none}
+#sheet{padding:0;max-height:88vh;max-height:88dvh;max-width:100%;width:min(440px,100%);overflow:auto;overscroll-behavior:contain}
+#sheet .sheetTop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--paper);z-index:3;padding:6px 12px 6px 16px;border-bottom:1px solid var(--line)}
+#sheet .sheetTop button{min-width:42px;min-height:42px}
+#sheet aside{display:block;visibility:visible;overflow:visible;border:0}
+#sheet #library .sec:first-child .line{display:none}
+#sheet .sec{padding:14px 16px}
+#sheet #tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:static;transform:none;box-shadow:none;background:transparent;border:0;padding:16px;gap:8px}
+#sheet #tools .wide{display:inline}
+#sheet #tools button{font-size:14px;min-height:48px;justify-content:flex-start;padding:8px;border-color:var(--line);white-space:normal;text-align:left}
+#sheet .sep{display:none}
+#sheet .readings{display:contents}
+#sheet .readings button:before{display:block}
+#sheet .tile{font-size:14px;min-height:82px;touch-action:pan-y}
+#sheet summary,#sheet .sec label,#sheet .hint{font-size:14px}
+#sheet .sec input,#sheet .sec textarea,#sheet .sec select{font-size:16px}
+#sheet .sec button:not(.swatch),#sheet .foldLine .ico{min-height:40px}
+#sheet .sec input[type=checkbox]{width:19px;height:19px;vertical-align:middle}
+#sheet kbd{display:none}
+#sheet .catalog .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#sheet #info .navViews button{font-size:14px}
+#sheet #info .totals strong{font-size:18px}
+#sheet .tag{font-size:13px}
+#sheet #info .swatch{flex-shrink:1}
+#sheet .pinPlan{font-size:14px}
+#sheet #info .foldBtn{font-size:16px}
+#sheet #info .area{font-size:14px}
+#sheet .out{white-space:normal}
+#sheet #tools .readings button{justify-content:center}
+#sheet #tools .readings button.active{color:var(--green);background:var(--hi)}
+#sheet #tools .readings button.active:before{color:#fff;background:var(--green)}
+#sheet #tools .readings button:before{border-width:1px}
+#sheet #tools .readings button:not(.active):before{content:''}
+#sheet #tools .readings button.active:before{content:'✓'}
+#sheet #tools .readings button:before{width:16px;height:16px;border:1px solid #72857d;border-radius:4px;line-height:14px;text-align:center}
+@media (max-width:1100px), (pointer:coarse) and (max-width:1400px){
+ body{--head:58px;--nav:60px;--bottom:env(safe-area-inset-bottom,0px);display:flex;flex-direction:column;height:100vh;height:100dvh;overscroll-behavior:none}
+ button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ header{height:var(--head);flex:none;gap:6px;padding:0 10px}
+ header>.row,.title,.nameLine{min-width:0}
+ .title{padding:0}
+ .title .nameLine{width:100%;max-width:188px;gap:4px}
+ .title .nameLine #pname{width:100%;min-width:0;font-size:16px;flex:auto}
+ .title .nameLine #releaseNo{font-size:12px;padding:3px 5px}
+ .title #status{display:block;width:100%;max-width:168px;font-size:12px}
+ .logo{display:none}
+ #actions{flex:none;gap:0}
+ #actions .sep,#actions .wide{display:none}
+ #actions button{height:40px;min-height:40px;width:40px;min-width:0;padding:0}
+ #actions button .ic{width:20px;height:20px}
+ #modes{gap:2px;flex:none}
+ #modes button{min-height:36px;font-size:14px;padding:5px 10px}
+ #modes .ic{display:none}
+ #menu{top:48px;right:8px;max-height:calc(100dvh - 60px);overflow:auto}
+ #menu button{min-height:42px}
+ main,body.view3:not(.full) main,body.full main{display:block;flex:1;min-height:0;height:auto}
+ main>aside,#work>#tools,#collapse,.foot{display:none!important}
+ #work{width:100%;height:100%}
+ #dock{flex:none;display:flex;align-items:stretch;justify-content:center;height:calc(var(--nav) + var(--bottom));padding:3px 4px calc(3px + var(--bottom));background:var(--paper);border-top:1px solid var(--line)}
+ #dock button{flex:1 1 0;max-width:174px;min-width:0;display:flex;flex-direction:column;font-size:13px;gap:2px;padding:2px}
+ #dock .ic{width:21px;height:21px}
+ #dock .wide{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ #dock [data-ac="panel-library"]{color:var(--green)}
+ #dock [data-ac="panel-info"].marked{background:var(--hi);color:var(--green)}
+ #work .float{padding:3px;gap:1px;bottom:10px}
+ #layers{left:10px}
+ #zoom{right:10px}
+ #work .float button,#work .float select{font-size:14px;min-height:38px;min-width:36px;padding:5px 8px}
+ #layers .compareToggle .wide,#zoom .sep,#percentage,#layers .sep{display:none}
+ #work #zoom .ico,#layers .compareToggle{padding:5px;width:38px}
+ #layers select{max-width:min(47vw,195px);font-size:16px}
+ #work #zoom [data-ac="fit"]{display:none}
+ #spotsBar{position:absolute;top:10px;display:flex;left:50%;transform:translateX(-50%);gap:2px;max-width:calc(100% - 12px);padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px #19372911}
+ #spotsBar button{font-size:14px;min-height:37px;flex:1;padding:5px 12px}
+ #spotsBar button[aria-pressed=true]{background:var(--green);color:white}
+ #touchTip{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;max-width:94%;width:max-content;display:flex;align-items:center;gap:6px;line-height:1.3;background:#fffefbf2;border:1px solid var(--line);padding:7px 12px;border-radius:16px;font-size:13px;color:#425b53;pointer-events:none;text-align:center}
+ #touchTip button{pointer-events:auto;min-height:30px;padding:0 6px;color:var(--green)}
+ #toast{bottom:76px;text-align:center;font-size:14px}
+ #toast:not([hidden])~#touchTip{display:none}
+ #walkPad{position:absolute;display:grid;place-items:center;left:17px;bottom:18px;width:108px;height:108px;touch-action:none;user-select:none;background:#173c3570;border:1px solid #ffffffcd;border-radius:50%;box-shadow:0 4px 22px #12272219}
+ #walkPad:before,#walkPad:after{content:'';position:absolute;inset:10px 49.5%;background:#ffffff91}
+ #walkPad:after{inset:49.5% 10px}
+ #walkPad b{display:block;z-index:1;width:44px;height:44px;border-radius:50%;background:#fffefbec;box-shadow:0 1px 6px #0003;border:3px solid #ffffff99}
+ body.walking #layers{bottom:auto;top:10px}
+ body.walking #touchTip{left:auto;right:12px;transform:none;max-width:48%}
+ body.view3 #spotsBar{display:none}
+ body.view3:not(.walking) #touchTip{bottom:auto;top:10px}
+ #sheet{margin:auto auto 0;border-radius:20px 20px 0 0;padding-bottom:var(--bottom)}
+ #help{padding:18px;max-height:88dvh}
+}
+@media(max-width:740px){
+ body{--head:100px}
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:48px 44px;gap:0;padding:3px 9px 5px}
+ header>.row,.title{width:100%;overflow:hidden}
+ .title{padding-right:4px}
+ .title #status{max-width:100%}
+ #modes{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between}
+ #modes button{flex:1;padding:5px 2px}
+ #modes .ic{display:inline;width:16px}
+ #spotsBar button{padding:5px 9px}
+}
+@media(max-width:380px){
+ #actions button{width:35px}
+ #dock button{font-size:12px}
+ #work #layers button{font-size:12px;padding-inline:5px}
+ #work #layers{left:5px}
+ #work #zoom{right:5px}
+ #spotsBar button{font-size:13px;padding:5px 7px}
+ #modes .ic{display:none}
+ .title #releaseNo{display:none}
+}
+@media (max-height:540px) and (max-width:1100px){
+ body{--nav:46px;--head:49px}
+ header{display:flex;gap:4px;padding:0 6px}
+ header>.row{flex:1;max-width:200px}
+ #modes{flex:1;max-width:370px}
+ #modes button{font-size:13px;padding:4px 6px}
+ #modes .ic,.title #releaseNo{display:none}
+ #modes button{flex:1}
+ #dock button{flex-direction:row;gap:7px;max-width:180px}
+ #dock .ic{width:18px;height:18px}
+ #work #touchTip:not(.prompt){display:none}
+ #spotsBar{top:5px}
+ #work #layers,#work #zoom{bottom:6px}
+ body.walking #work #layers{bottom:auto;top:6px}
+ #sheet{margin:0 0 0 auto;width:min(380px,78vw);max-height:100dvh;height:100dvh;border-radius:14px 0 0 14px}
+ #work #walkPad{width:96px;height:96px}
+}
+@media (max-height:540px) and (max-width:660px){
+ #modes button{font-size:12px;padding-inline:4px}
+ #actions button{width:33px}
+ #actions [data-ac=redo]{display:none}
+ #dock button{gap:4px;font-size:12px}
+ #dock .ic{display:none}
+}
+
+</style></head>
+<body><header><div class="row"><div class="logo"><svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 19 16 10H24L37 19H3ZM6 19V31H34V19M17 31V23H23V31M13 18 18 10M27 18 22 10M15 7H25M9 23l5 5m0-5-5 5m17-5 5 5m0-5-5 5"/></svg></div><div class="title"><div class="nameLine"><input id="pname" aria-label="Название варианта" maxlength="60" title="Переименовать вариант"><button id="releaseNo" data-ac="releases" title="Журнал изменений" aria-label="Журнал изменений"></button></div><small id="status">Локальный проект</small></div></div><div id="modes" class="tabs"></div><div class="pack" id="actions"></div><div class="menu" id="menu"></div></header>
+<main><aside id="library"><section class="sec"><div class="line"><h2>Каталог</h2><span class="tag" id="count"></span></div><div class="search" id="searchBox"><input id="search" type="search" placeholder="Найти предмет" aria-label="Поиск"></div></section><div id="catalog" class="catalog"></div></aside>
+<div id="work"><svg id="board" xmlns="http://www.w3.org/2000/svg" tabindex="0"></svg><canvas id="gl" tabindex="0" hidden></canvas><div class="float top" id="tools"></div><div class="float bl" id="layers"></div><div class="float bot" id="zoom"></div><div class="foot"><span id="hint"></span><span id="coords" class="num"></span></div><div id="toast" role="status" hidden></div><div id="spotsBar" aria-label="Область плана"></div>
+<div id="touchTip"></div><div id="walkPad" aria-label="Джойстик для прогулки" hidden><b></b></div></div><aside id="info"></aside></main>
+<nav id="dock" aria-label="Действия с планом"></nav>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheetTop"><h2 id="sheetTitle"></h2><button id="sheetClose" aria-label="Закрыть панель">Готово</button></div></dialog>
+<dialog id="help"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
+<template id="releases"><article id="v2.0"><aside><div class="number">2.0</div><time datetime="2026-12-24">24.12.2026</time></aside><div><h2>Планировщик для компьютера и телефона</h2><ul><li>Масштабирование двумя пальцами, каталог и свойства в отдельных панелях.</li><li>Поворот 3D-модели пальцем и прогулка с джойстиком.</li><li>Кнопка с папкой открывает проект, дискета сохраняет JSON. Правки на сайт не отправляются.</li></ul></div></article></template>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), board=$('board'),glc=$('gl'),PI=Math.PI,r=Math.PI/180,fix=(n,d=2)=>Number(n.toFixed(d)),fmt=(n,d=2)=>n.toFixed(d).replace('.',','),clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),dist=(x,y)=>Math.hypot(x,y),esc=s=>String(s??'').replace(/[<>"'&]/g,k=>'&#'+k.charCodeAt(0)+';'),copy=o=>JSON.parse(JSON.stringify(o)),uid=()=>Math.random().toString(36).slice(2,11);
+const plannerVersion=document.querySelector('meta[name=planner-version]').content;
+$('releaseNo').textContent='v'+plannerVersion;
+function showReleases(){
+ $('help').innerHTML='<div class="line"><h2>Журнал изменений</h2>'+btn('close','close','','Закрыть')+'</div><p class="hint">Открыта версия '+plannerVersion+'. Черновик хранится в браузере на этом устройстве. Для передачи планировки сохраните и отправьте файл JSON.</p><div id="releaseList"></div>';
+ $('releaseList').append($('releases').content.cloneNode(true));
+ $('help').showModal();$('help').scrollTop=0
+}
+const icons={compare:'M3 4H15V16H3Z M9 8H21V20H9Z',box:'M4 8V4h4m3 0h2m3 0h4v4m0 3v2m0 3v4h-4m-3 0h-2m-3 0H4v-4m0-3v-2',bundle:'M3 3h7v7H3z M14 14h7v7h-7z M14 6h4v4 M6 14v4h4',splitGroup:'M3 3h6v6H3z M15 15h6v6h-6z M14 10l6-6m0 4V4h-4 M10 14l-6 6m4 0H4v-4',shot:'M3 6.5h4L9 4h6l2 2.5h4q1 0 1 1v11q0 1-1 1H3q-1 0-1-1v-11q0-1 1-1z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M18.5 9.5h.2',plan:'M3 3h18v18H3z M3 12h7v9m0-9V8m5 4h6',cube:'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5m-9 5v10',walk:'M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',undo:'M8 4 3 9l5 5 M4 9h11a6 6 0 0 1 0 12h-4',redo:'M16 4l5 5-5 5m4-5H9a6 6 0 0 0 0 12h4',save:'M4 3H17L21 7V21H3V3Z M7 3v6h9V3M7 21v-8h10v8',open:'M3 19V5H10L12 8H21V11M3 19l3-8h16l-3 8Z',more:'M5 12h.2M12 12h.2M19 12h.2',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3l-1 1v1m0 3h.1',select:'M4 3l16 9-7 1-4 7Z',pan:'M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3',wall:'M4 18V5h16M8 18V9h12M2 18h8v4H2zM18 3h4v8h-4z',ruler:'M3 15 15 3l6 6-12 12Z M7 11l3 3m1-7 3 3m-7 8-3-3',note:'M3 3h18v13H10l-6 5V3M8 8h8m-8 4h5',fit:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',plus:'M4 12h16M12 4v16',minus:'M4 12h16',copy:'M8 8h13v13H8zM15 4H4v11',del:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7',rot:'M20 10a8 8 0 1 0-1 8m1-15v7h-7',close:'M5 5l14 14m0-14L5 19',search:'M18 10a7.5 7.5 0 1 0-15 0 7.5 7.5 0 1 0 15 0m-2 6 5 5',grid:'M4 4h16v16H4ZM4 12h16M12 4v16',image:'M3 4H21V20H3ZM3 17l6-6 5 5 3-3 4 4M15 8h1',level:'M2 8l10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5',target:'M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0M3 12h4m10 0h4M12 3v4m0 10v4',down:'M6 9l6 6 6-6',home:'M3 11l9-8 9 8M5 9v12h14V9M10 21v-7h4v7'};
+const ico=t=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(t=='more'?4:1.8)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+(icons[t]||icons.plan)+'"/></svg>';
+function btn(ac,ic,label='',title=label,cls=''){return '<button data-ac="'+ac+'" title="'+esc(title)+'" aria-label="'+esc(title)+'" class="'+cls+(label?'':' ico')+'">'+(ic?ico(ic):'')+(label?'<span class="'+(ic?'wide':'')+'">'+label+'</span>':'')+'</button>'}
+const sep='<span class="sep"></span>',SAGE='#abc0a9',LINEN='#e6d4b8',OAK='#d4a774',WET='#b2d8d6',INK='#30554c',CREAM='#efe4ce',STONE='#b9c6ba';
+const cat={},groups={};function group(g,list){groups[g]=[];for(const [t,name,w,d,h,c=LINEN] of list){cat[t]={t,name,w,d,h,c};groups[g].push(t)}}
+group('Мебель',[['bed','Кровать',1.6,2,.56,SAGE],['sofa','Диван',2,.82,.86,SAGE],['arm','Кресло',.76,.82,.87,SAGE],['table','Стол',1.4,.78,.75],['round','Круглый стол',1,1,.75],['chair','Стул',.45,.46,.85,SAGE],['shelf','Стеллаж',1.68,.3,1.7,OAK],['ward','Шкаф',1.4,.58,2.1],['desk','Письм. стол',1.2,.6,.75],['bench','Скамья',1.65,.42,.46],['cab','Тумба',.5,.4,.54],['rug','Ковёр',2,1.5,.02,'#ddd2bd']]);
+group('Стены и проёмы',[['wall','Перегородка',1.7,.12,2.5,INK],['door','Дверь',.9,.10,2.05,OAK],['slide','Дверь-купе',.86,.08,2.05,OAK],['window','Окно',1.25,.1,1.2,'#60a8ab'],['screen','Штора',2.94,.04,2.18,'#b98572'],['ladder','Лестница',.56,.18,2.7,OAK],['loft','Антресоль',2.4,2.2,.2,OAK]]);
+group('Кухня и техника',[['kitchen','Шкаф кухни',.6,.6,.9,LINEN],['sink','Мойка',.6,.6,.9,WET],['hob','Плита',.6,.6,.9,CREAM],['oven','Пенал',.6,.6,2.15,STONE],['fridge','Холодильник',.6,.6,2.1,STONE],['stove','Печь-камин',.6,.62,1.15,'#d58f63'],['tv','Телевизор',1.2,.10,.72,INK],['plant','Растение',.46,.46,.68,'#729878']]);
+group('Санузел и техническая',[['bath','Душ',1,1,2.1,WET],['wc','Унитаз',.4,.69,.8,'#faf9f2'],['basin','Раковина',.65,.45,.82,WET],['washer','Стиралка',.6,.6,.85,STONE],['tank','Бойлер',.66,.66,1.5,WET],['boiler','Котёл',.46,.26,.7,'#e6bb93'],['manifold','Коллектор',.8,.22,.46,LINEN]]);
+group('Терраса',[['terrace','Настил',3,2,.16,'#edd9b9'],['shade','Навес',3,2,.14,'#7f9889'],['steps','Ступени',2,.86,.48,LINEN]]);
+group('Разметка',[['label','Название',1,.3,0,INK],['note','Заметка',.4,.4,0,'#c87342'],['measure','Размер',1,.02,0,INK],['block','Свой объект',.8,.6,.75,'#cab6aa']]);
+const lineTypes=['wall','screen','measure'],openTypes=['door','window','slide'],memo=['note','label','measure'];
+function fresh(){
+ let p={format:'yurt-plan',version:1,name:'Две юрты',gap:5.1,front:2.65,back:2.70,eave:2.4,peak:4.5,objects:[]};
+ function add(t,x,y,w,d,h,a=0,extra={}){let o={...cat[t],t,id:'o'+p.objects.length,x,y,a,z:0,...extra};if(w!=null)o.w=w;if(d!=null)o.d=d;if(h!=null)o.h=h;p.objects.push(o);return o}
+ function seg(x,y,X,Y,name,t='wall',more={}){return add(t,(x+X)/2,(y+Y)/2,dist(X-x,Y-y),null,null,Math.atan2(Y-y,X-x)/r,{name,...more})}
+ function op(t,host,at,w,flip=false,rev=false,h=null,z=0){return add(t,0,0,w,null,h,0,{host:typeof host=='string'?host:host.id,at,flip,rev,z})}
+ const core=seg(-1.42,.15,2.16,.15,'Стена кухни'),di=seg(2.16,.15,4.326,1.341,'Вход в подростковую');
+ seg(.47,.15,.47,4.475,'Между спальнями');seg(-4.49,.15,-1.42,.15,'Штора спальни','screen',{h:2.18,open:true});
+ const top=seg(3.637,-2.65,11.194,-2.65,'Фасад тамбура','wall',{bound:'front'}),back=seg(3.6,2.7,11.292,2.7,'Задняя стена','wall',{bound:'back'}),split=seg(4.466,.55,9.65,.55,'Стена прихожей');
+ seg(7.36,.55,7.36,2.7,'Стена санузла');const store=seg(8.95,-2.65,8.95,-.70,'Кладовая');seg(8.95,-.70,9.683,-.70,'Кладовая');
+ op('door',di,.551,.86,false,true);op('door',top,.504,1,false,true);op('window',top,.405,.66,false,false,1.2,.85);op('window',top,.603,.66,false,false,1.2,.85);
+ op('slide',split,.33,.9);op('slide',split,.735,.86);op('slide',store,.68,.85);op('window',back,.47,.68,false,false,.62,1.48);op('window',back,.80,.68,false,false,.62,1.48);
+ op('door','A',0,.94,false,false);op('door','B',180,.94,false,true);op('window','A',-95.8,4.26,false,false,1.96,.28);op('door','A',-62.75,.9,true);op('window','A',141.5,1.17,false,false,1.16,.89);op('window','A',42.5,1.17,false,false,1.16,.89);op('door','B',-104,.9,true,true);op('window','B',-68.5,2.77,false,false,1.96,.28);op('window','B',42,1.18,false,false,1.16,.9);
+ add('terrace',6.73,-4.65,11.75,4,.16,0,{name:'Терраса',c:'#edd9b9',z:-.16});add('shade',7.4,-4.45,7.5,3.6,.14,0,{name:'Навес террасы',c:'#7f9889',z:2.55});add('steps',7.41,-7.08,2,.86,.48,0,{name:'Ступени',c:LINEN});
+ add('ward',5,-1.52,1.65,.6,2.05,90);add('cab',9.65,-2.37,1.14,.42,1.7);
+ add('basin',4.98,.885,.74,.46);add('wc',6.75,2.18,.44,.74,null,180);add('bath',4.55,2.12);add('washer',7.85,.94);add('tank',8.9,2.11);add('boiler',7.78,2.48);add('manifold',8.6,2.54);
+ add('bed',-.70,2.93,1.6,2,null,180);add('ward',-3.59,1.40,1.35,.58,null,-90);add('shelf',-2.26,0);
+ add('bed',1.25,2.39,.9,2);add('ward',1.34,.52,1.48,.55);add('desk',2.86,2.78,1.12,.52);add('chair',2.95,2.22);
+ let k=-1.42;for(let [t,w] of [['fridge',.60],['sink',.60],['kitchen',.75],['hob',.60],['kitchen',.45],['oven',.60]]){add(t,k+w/2,-.2125,w,.60,null,180);k+=w}
+ add('sofa',-.5,-2.26,1.55,.76,null,90);add('stove',-2.23,-2.30);add('tv',-3.77,-1.31,1.55,.08,.8,90,{z:.65});
+ function dining(x,y,round){add(round?'round':'table',x,y,round?1:1.36,round?1:.86);for(let i=0;i<4;i++){let b=i*PI/2;add('chair',x+(round?.63:.84)*Math.cos(b),y+(round?.63:.61)*Math.sin(b),.39,.39,null,i*90+90)}}
+ dining(2.36,-2.11,true);dining(12.60,1.52,false);for(let [x,y,a] of [[11.19,-.7,-40],[12.55,-.7,25],[11.89,.12,150],[13.31,.10,210]])add('arm',x,y,.78,.78,null,a);add('stove',14.3,-1.04);
+ add('table',5.09,-4.68,1.8,.85);add('bench',5.09,-3.89,2,.46);for(let x of [4.5,5.1,5.7])add('chair',x,-5.47,.45,.46);
+ add('arm',8.97,-5.08,.82,.85,null,-26);add('arm',10.43,-5.08,.82,.85,null,26);add('round',9.7,-4.39,.78,.78);for(let x of [1.35,12.05])add('plant',x,-6.1,.63,.63);
+ add('ladder',2.671,.253,.56,.18,2.70,28.81,{name:'Лестница на антресоль'});add('loft',1.67,1.25,2.4,2.2,.2,0,{z:2.5,cut:true});
+ add('arm',1.06,1.62,.75,.85,.82,171,{upper:true,z:2.7});add('arm',2.28,1.62,.75,.85,.82,189,{upper:true,z:2.7});add('round',1.67,1.55,.4,.4,.48,0,{upper:true,z:2.7});
+ for(let [name,x,y] of [['Кухня-гостиная',-1.67,-1.02],['Спальня',-1.5,1.02],['Подростковая',1.78,1.16],['Прихожая',6.86,-1.04],['Санузел',6.02,1.47],['Техкомната',8.76,1.3],['Кладовая',9.57,-1.75],['Гостевая',12.15,-1.95],['Терраса',3.04,-5.81]])add('label',x,y,null,null,null,0,{name});
+ return p
+}
+
+
+let p=fresh(),sel='',mode='plan',level=0,tool='select',snap=.05,grid=true,labels=true,showAreas=false,ghost=false,historyBack=[],future=[],handle=null,dirty=false,drag=null,anchor=null,mouse=null,space=false,toastTimer,areaCache={},V={x:6.3,y:-1.38,k:40},W,H;
+const ukey='two-yurts-design-4',objects=()=>p.objects,get=id=>objects().find(o=>o.id===id),selected=()=>get(sel),circ=()=>[[0,0,4.5,'A'],[p.gap+7.5,0,3,'B']],lines=()=>objects().filter(o=>o.t==='wall'),isLine=o=>lineTypes.includes(o.t),opening=o=>openTypes.includes(o.t),isUp=o=>o.upper||o.t==='loft',P=(o,x=0,y=0)=>({x:o.x+x*Math.cos(o.a*r)-y*Math.sin(o.a*r),y:o.y+x*Math.sin(o.a*r)+y*Math.cos(o.a*r)}),local=(o,x,y)=>P({x:0,y:0,a:-o.a},x-o.x,y-o.y),ends=o=>[P(o,-o.w/2),P(o,o.w/2)],sn=n=>fix(snap?Math.round(n/snap)*snap:n,3);
+function segment(o,a,b){o.w=Math.max(.02,dist(b.x-a.x,b.y-a.y));o.a=Math.atan2(b.y-a.y,b.x-a.x)/r;o.x=(a.x+b.x)/2;o.y=(a.y+b.y)/2}
+function sync(){
+ for(let o of objects().filter(opening)){
+  let w=get(o.host),c=circ().find(c=>c[3]===o.host);
+  if(w&&w.t==='wall'){let q=Math.min(.5,o.w/2/w.w);o.at=clamp(o.at,q,1-q);Object.assign(o,P(w,w.w*(o.at-.5)),{a:w.a})}
+  else if(c){o.x=c[0]+c[2]*Math.cos(o.at*r);o.y=c[2]*Math.sin(o.at*r);o.a=o.at+90}
+  else o.host=null
+ }
+}
+function attach(o,x,y){
+ let best=.52,host=null,at=0;
+ for(let w of lines()){
+  let l=local(w,x,y),q=clamp(l.x/w.w+.5,0,1),v=dist(l.x-(q-.5)*w.w,l.y);
+  if(v<best&&w.w>=o.w-.001){best=v;host=w.id;at=q}
+ }
+ for(let [cx,cy,R,id] of circ()){
+  let v=Math.abs(dist(x-cx,y)-R);if(v<best){best=v;host=id;at=Math.atan2(y,x-cx)/r}
+ }
+ Object.assign(o,{x,y,at,host});sync()
+}
+function joints(o){let result=[];for(let other of objects().filter(t=>t!==o&&['wall','screen'].includes(t.t))){
+ let pair=ends(other),ref=pair.map(q=>{let v=local(o,q.x,q.y);return Math.abs(v.y)<.045&&Math.abs(v.x)<o.w/2+.045?v.x/o.w:null});
+ if(ref.some(v=>v!=null))result.push({other,pair,ref})}return result}
+function connect(o,js){for(let {other,pair,ref} of js)if(!other.bound)segment(other,...pair.map((q,i)=>ref[i]!=null?P(o,ref[i]*o.w):q))}
+function building(key,v){
+ const F=p.front,B=p.back,G=p.gap,X=G+7.5;
+ const df=key=='front'?F-v:0,db=key=='back'?v-B:0,dg=key=='gap'?v-G:0;
+ p[key]=v;
+ function warp(q){let {x,y}=q;if(x>=X-3.04)x+=dg;else if(x>4.5)x+=dg*(x-4.5)/G;
+ if(Math.abs(y+F)<.02)y+=df;else if(Math.abs(y-B)<.02)y+=db;
+ let v=dist(q.x-X,q.y);if(Math.abs(v-3)<.055&&q.x<X)x=X+dg-Math.sqrt(Math.max(0,9-y*y));
+ if(Math.abs(dist(q.x,q.y)-4.5)<.055&&q.x>3.1)x=Math.sqrt(Math.max(0,20.25-y*y));return {x,y}}
+ for(let o of objects()){
+ if(o.t=='wall'){if(o.bound){let y=o.bound=='front'?-p.front:p.back;segment(o,{x:Math.sqrt(20.25-y*y),y},{x:X+dg-Math.sqrt(9-y*y),y})}else segment(o,...ends(o).map(warp))}
+ else if(!opening(o)){if(o.y<-F+.021&&o.x>.3){o.y+=df;if(o.t=='terrace'){o.x+=dg/2;o.w=Math.max(.2,o.w+dg)}else o.x+=dg*clamp((o.x-4.5)/G,0,1)}
+ else if(o.x>4.4||o.x>3.7&&o.y>1.3){o.x=warp(o).x;if(o.y>B-1)o.y+=db;else if(o.y<-F+1.25)o.y+=df}
+ }}
+ sync()
+}
+let showDims=false,rooms=[],roomById=new Map(),roomMessage='',roomKey='',virtual=[];
+const viewKey='yurt-plan-display-v3';
+function keepView(){try{localStorage.setItem(viewKey,JSON.stringify({showAreas,showDims,labels}))}catch{}}
+try{let saved=localStorage.getItem(viewKey),v=JSON.parse(saved||localStorage.getItem('yurt-plan-display-v2')||'{}');showAreas=!!saved&&v.showAreas===true;showDims=!!v.showDims;labels=v.labels!==false}catch{}
+const floorSq=o=>o.w*o.d*(o.t==='loft'&&o.cut?.973:1);
+function areas(){
+ const bounds=objects().filter(o=>!o.upper&&['wall','screen'].includes(o.t)),names=objects().filter(o=>o.t==='label'&&!o.upper);
+ const key=JSON.stringify([p.front,p.back,p.gap,...bounds,...names]);
+ if(key===roomKey)return areaCache;
+ const X=7.5+p.gap,step=.005,points=new Set([-4.5,4.5,-3,3,-p.front,p.back]);
+ const blocks=bounds.map(o=>{
+  const w=o.w/2+.011,d=o.d/2,cs=[P(o,-w,-d),P(o,w,-d),P(o,w,d),P(o,-w,d)];
+  const edges=cs.map((a,i)=>{let b=cs[(i+1)%4];if(a.y>b.y)[a,b]=[b,a];if(a.y>=-4.5&&a.y<=4.5)points.add(a.y);if(b.y>=-4.5&&b.y<=4.5)points.add(b.y);return [a.y,b.y,a.x,(b.x-a.x)/(b.y-a.y||1)]});
+  const cut=edges.filter(e=>e[1]-e[0]>1e-10);
+  cut.hallOnly=!!o.bound||(o.x>4.5&&o.x<X-3&&ends(o).every(q=>dist(q.x,q.y)>4.47&&dist(q.x-X,q.y)>2.97));
+  return cut
+ });
+ const sorted=[...points].sort((a,b)=>a-b),parts=[];
+ function root(q){while(q.parent!==q){q.parent=q.parent.parent;q=q.parent}return q}
+ function join(a,b){let u=root(a),v=root(b);if(u!==v)v.parent=u}
+ function zone(k){return k===0?'Жилая юрта':k===1?'Гостевая юрта':'Тамбур'}
+ const prev=[[],[],[]];
+ function strip(left,right,k,lo,hi,obstacles){
+  const curr=[];let x=left;
+  function emit(l,h){
+   if(h-l<.000001)return;
+   let q={l,h,lo,hi,k};q.parent=q;
+   for(let a of prev[k])if(Math.min(a.h,h)-Math.max(a.l,l)>1e-7)join(q,a);
+   curr.push(q);parts.push(q)
+  }
+  for(const [a,b,hallOnly] of obstacles){if(hallOnly&&k!==2)continue;
+   if(a>right)break;if(b<x)continue;
+   emit(x,Math.min(right,a));x=Math.max(x,b)
+  }
+  emit(x,right);prev[k]=curr
+ }
+ for(let i=1;i<sorted.length;i++){
+  const start=sorted[i-1],len=sorted[i]-start;if(len<1e-10)continue;
+  const n=Math.ceil(len/step);
+  for(let j=0;j<n;j++){
+   let lo=start+len*j/n,hi=start+len*(j+1)/n,y=(lo+hi)*.5,obs=[];
+   for(let edges of blocks){
+    let l=Infinity,h=-Infinity;
+    for(let e of edges)if(y>=e[0]&&y<e[1]){let x=e[2]+(y-e[0])*e[3];l=Math.min(l,x);h=Math.max(h,x)}
+    if(h>l)obs.push([l,h,edges.hallOnly])
+   }
+   obs.sort((a,b)=>a[0]-b[0]);let a=Math.sqrt(Math.max(0,20.25-y*y)),b=Math.sqrt(Math.max(0,9-y*y));
+   strip(-a,a,0,lo,hi,obs);if(b>0)strip(X-b,X+b,1,lo,hi,obs);
+   if(y>=-p.front&&y<=p.back)strip(a,X-b,2,lo,hi,obs)
+  }
+ }
+ const groups=new Map();
+ for(let q of parts){
+  let key=root(q),g=groups.get(key);
+  if(!g){g={k:q.k,minX:Infinity,maxX:-Infinity,minY:q.lo,maxY:q.hi,area:0,parts:[],tags:[],cx:0,cy:0};groups.set(key,g)}
+  let da=(q.h-q.l)*(q.hi-q.lo);
+  g.minX=Math.min(g.minX,q.l);g.maxX=Math.max(g.maxX,q.h);g.maxY=q.hi;g.area+=da;g.cx+=(q.h+q.l)/2*da;g.cy+=(q.lo+q.hi)/2*da;g.parts.push(q)
+ }
+ rooms=[...groups.values()].filter(g=>g.area>=.03);
+ let res={},count=0,bad=0;roomById.clear();virtual=[];
+ for(let g of rooms){
+  g.w=g.maxX-g.minX;g.d=g.maxY-g.minY;g.cx/=g.area;g.cy/=g.area;
+  g.tags=names.filter(o=>g.parts.some(q=>o.y>=q.lo&&o.y<q.hi&&o.x>=q.l&&o.x<q.h));
+  if(!g.tags.length){
+   let best=Infinity,pt;
+   for(let q of g.parts){let x=(q.l+q.h)/2,y=(q.lo+q.hi)/2,score=dist(x-g.cx,y-g.cy)-.18*(q.h-q.l);
+    if(score<best){best=score;pt={x,y}}}
+   let name=rooms.filter(h=>h.k===g.k).length===1?zone(g.k):'Зона '+(++count);
+   let label={...cat.label,...pt,name,id:'auto-'+virtual.length,a:0,z:0};virtual.push(label);g.tags=[label];
+  }
+  g.label=g.tags[0];g.id=g.label.id;g.name=g.tags.map(t=>t.name).join(' + ');res[g.id]=g.area;
+  for(let t of g.tags)roomById.set(t.id,g)
+ }
+ for(let t of names)if(!roomById.has(t.id)&&((t.y>=-p.front&&t.y<=p.back&&t.x>0&&t.x<X)||dist(t.x,t.y)<4.5||dist(t.x-X,t.y)<3))bad++;
+ let merged=rooms.some(g=>g.tags.length>1);
+ roomMessage=[merged?'В общем контуре несколько названий. Площадь учтена один раз.':'',bad?'Название попало на стену. Сдвиньте подпись в комнату.':'',virtual.length?'Для зоны без названия нажмите на её строку в списке.':''].filter(Boolean).join(' ');
+ rooms.sort((a,b)=>names.indexOf(a.label)-names.indexOf(b.label));roomKey=key;return res
+}
+// The comparison belongs to this editor session. It is separate from the factory plan and the JSON.
+let openingPlan=null,reference=null,compareOn=false,peek=false,onlyChanges=false,transparency=45;
+let deltaCache=null,deltaFor=null;
+try{
+ const prefs=JSON.parse(localStorage.getItem('yurt-overlay-v1')||'{}');
+ if(Number.isFinite(prefs.transparency))transparency=clamp(prefs.transparency,0,95);
+ onlyChanges=prefs.onlyChanges===true
+}catch{}
+function rememberOverlay(){
+ try{localStorage.setItem('yurt-overlay-v1',JSON.stringify({onlyChanges,transparency}))}catch{}
+}
+function comparing(){return mode==='plan'&&!!reference&&(compareOn!==peek)}
+function capturePlan(){
+ sync();areaCache=areas();
+ const list=copy(objects()).sort((a,b)=>layer(a)-layer(b));
+ return {list,index:new Map(list.map(o=>[o.id,o])),gap:p.gap,front:p.front,back:p.back,
+  regions:rooms.map(g=>({id:g.id,k:g.k,name:g.name,area:g.area,ids:g.tags.map(t=>t.id).filter(id=>!id.startsWith('auto-')),parts:g.parts})),
+  stamp:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+}
+function startComparison(){
+ reference=openingPlan=capturePlan();deltaCache=null;compareOn=peek=false
+}
+function replaceReference(initial=false){
+ if(drag||mode!=='plan')return;
+ reference=initial?openingPlan:capturePlan();deltaCache=null;peek=false;
+ syncCompareUI();draw();toast(initial?'Сравниваем с планом при открытии':'Текущий план принят за исходный для обоих этажей')
+}
+function compareTools(){
+ return '<div class="compareSettings"><div class="compareCheck">'+check('showOriginal','Исходный план',compareOn)+'<kbd title="Удерживайте для временного сравнения">Tab</kbd></div>'+
+ '<div id="overlayOptions"'+(compareOn?'':' hidden')+'><div class="overlayKey"><span>Было</span><span>Добавлено</span></div>'+
+ '<label class="opacityLabel" for="transparency">Прозрачность <output id="opacityValue">'+transparency+'%</output></label>'+
+ '<input id="transparency" type="range" min="0" max="95" step="5" value="'+transparency+'">'+check('onlyChanges','Только изменения',onlyChanges)+
+ '<div id="changeTally"></div></div><div id="referenceInfo"></div>'+
+ btn('pin-plan',null,'Зафиксировать текущий план','Взять текущий план обоих этажей за точку отсчёта','out pinPlan')+
+ '<button data-ac="opening-plan" id="restoreRef" class="resetRef"'+(reference===openingPlan?' hidden':'')+'>Сравнить с планом при открытии</button></div>'
+}
+function syncCompareUI(){
+ const active=comparing(),b=document.querySelector('[data-ac="compare"]');
+ if(b){b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))}
+ if($('showOriginal'))$('showOriginal').checked=compareOn;
+ if($('overlayOptions'))$('overlayOptions').hidden=!compareOn;
+ if($('restoreRef'))$('restoreRef').hidden=reference===openingPlan;
+ if($('referenceInfo'))$('referenceInfo').textContent=reference===openingPlan?'Основа · при открытии':'Основа · зафиксирована в '+reference.stamp;
+ if($('onlyChanges'))$('onlyChanges').checked=onlyChanges;
+ document.body.classList.toggle('comparing',active);
+}
+function setComparison(on){compareOn=on;peek=false;syncCompareUI();draw()}
+function setPeek(value){
+ if(peek===value)return;
+ peek=value;syncCompareUI();if(mode==='plan')draw()
+}
+$('info').addEventListener('input',e=>{
+ if(e.target.id!=='transparency')return;
+ transparency=+e.target.value;$('opacityValue').textContent=transparency+'%';rememberOverlay();
+ const g=$('originalLayer');if(g)g.setAttribute('opacity',(100-transparency)/100)
+});
+// Virtual room numbers can change after a wall is added. Only match unnamed rooms by shared floor.
+function commonFloor(a,b){
+ let j=0,sum=0;
+ for(const u of a){
+  while(j<b.length&&b[j].hi<=u.lo)j++;
+  for(let i=j;i<b.length&&b[i].lo<u.hi;i++){
+   const v=b[i],d=Math.min(u.hi,v.hi)-Math.max(u.lo,v.lo);
+   if(d>0)sum+=d*Math.max(0,Math.min(u.h,v.h)-Math.max(u.l,v.l))
+  }
+ }
+ return sum
+}
+function deltaRow(name,old,current){
+ const before=old==null?null:fix(old),now=current==null?null:fix(current);
+ const diff=Math.round((now||0)*100)-Math.round((before||0)*100);
+ return {name,before,now,diff,sign:diff>0?'plus':diff<0?'minus':'same',txt:(diff>0?'+':diff<0?'−':'')+fmt(Math.abs(diff)/100)}
+}
+function areaChanges(){
+ if(deltaFor===rooms&&deltaCache)return deltaCache;
+ const entries=[],map=new Map(),unmatched=new Set(reference.regions);
+ const match=(g,prev)=>{const row=deltaRow(g.name,prev?.area,g.area);map.set(g.id,row);entries.push(row);if(prev)unmatched.delete(prev)};
+ for(const g of rooms){
+  const tags=g.tags.map(t=>t.id);
+  const links=[...unmatched].filter(v=>v.k===g.k&&v.ids.some(id=>tags.includes(id)));
+  if(links.length){
+   // A merged room gets one combined baseline, never a repeated total.
+   for(const v of links)unmatched.delete(v);
+   match(g,{area:links.reduce((n,v)=>n+v.area,0)})
+  }
+ }
+ for(const g of rooms)if(!map.has(g.id)){
+  let winner=null,max=0;
+  for(const v of unmatched){
+   if(v.k!==g.k)continue;
+   const overlap=commonFloor(v.parts,g.parts);
+   if(overlap>max&&overlap>.5*Math.min(g.area,v.area)){winner=v;max=overlap}
+  }
+  match(g,winner)
+ }
+ for(const old of unmatched)entries.push(deltaRow(old.name,old.area,null));
+ deltaFor=rooms;return deltaCache={entries,map}
+}
+function changedArea(g){
+ if(!showAreas||!comparing()||level)return null;
+ const row=areaChanges().map.get(g.id);
+ return row?.diff?row:null
+}
+function areaSummary(){
+ if(!showAreas||!comparing())return '';
+ const list=level?deckChanges():areaChanges().entries;
+ const changed=list.filter(d=>d.diff);
+ if(!changed.length)return '<p class="hint noAreaDiff">Площади не изменились</p>';
+ const format=n=>n==null?'—':fmt(n);
+ return '<div class="diffHeader">Изменения площадей · м²</div><table class="diffTable"><thead><tr><th>Было</th><th>Стало</th><th>Разница</th></tr></thead>'+
+ changed.map(d=>'<tbody><tr><th colspan="3">'+esc(d.name)+(d.before===null?' · новая зона':d.now===null?' · прежняя зона':'')+'</th></tr><tr><td>'+format(d.before)+'</td><td>'+format(d.now)+'</td><td class="'+d.sign+'">'+d.txt+'</td></tr></tbody>').join('')+'</table>'
+}
+function deckChanges(){
+ const old=new Map(reference.list.filter(o=>o.t==='loft').map(o=>[o.id,o]));
+ const rows=objects().filter(o=>o.t==='loft').map(o=>{
+  const base=old.get(o.id);old.delete(o.id);return deltaRow(o.name,base?floorSq(base):null,floorSq(o))
+ });
+ return rows.concat([...old.values()].map(o=>deltaRow(o.name,floorSq(o),null)))
+}
+function updateDeltaPanel(){
+ const box=$('areaCompare');if(box){
+  const html=areaSummary();if(box._html!==html){box.innerHTML=html;box.hidden=!html;box._html=html}
+ }
+ const boxLive=$('liveRooms');
+ if(boxLive){
+  const html=liveContent();if(boxLive._html!==html){boxLive.innerHTML=html;boxLive._html=html}
+ }
+}
+function visualChange(o,q){
+ if(!q||o.t!==q.t)return true;
+ return ['x','y','w','d','z','h','a'].some(k=>Math.abs(o[k]-q[k])>.00001)||
+ ['c','name','text','open','cut','flip','rev','host','upper'].some(k=>o[k]!==q[k]&&!!(o[k]||q[k]))
+}
+function referenceShape(o,kind,k){
+ const accent=kind==='new'?'#08795d':'#315f93';
+ let art;
+ if(o.t==='label'||o.t==='note'){
+  if(kind==='same'||o.t==='label'&&!labels)return '';
+  art=tx(0,0,o.name.slice(0,35),clamp(k*.21,11,16)/k,accent,600,'#fffcf6')
+ }else if(o.t==='measure')art=ln(-o.w/2,0,o.w/2,0,accent,2/k,dash);
+ else{
+  // Restyle the same vector paths, including door swings and curved windows.
+  art=glyph(o).replace(/fill="(?!none")[^"]*"/g,'fill="'+accent+'" fill-opacity="'+(kind==='same'?'.05':'.17')+'"')
+   .replace(/stroke="[^"]*"/g,'stroke="'+accent+'"')
+   .replace(/stroke-width="[^"]*"/g,'stroke-width="'+((kind==='same'?1:1.55)/k)+'"');
+ }
+ const shape=groupAt(o,art,'data-before="'+o.id+'" data-state="'+kind+'"'+(kind==='same'?' opacity=".65"':kind==='new'?'':' stroke-dasharray="'+5/k+' '+3/k+'"'))
+ if(o.t!=='terrace')return shape;
+ const x=7.5+(kind==='new'?p.gap:reference.gap);
+ const holes='M-500 -500H500V500H-500ZM-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM'+(x-3)+' 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z';
+ const id='oldDeck'+o.id;
+ return '<clipPath id="'+id+'"><path clip-rule="evenodd" d="'+holes+'"/></clipPath><g clip-path="url(#'+id+')">'+shape+'</g>'
+}
+function comparisonLayer(k,all){
+ if(!comparing())return '';
+ const current=new Map(all.map(o=>[o.id,o])),onFloor=o=>!!isUp(o)===!!level||level&&o.t==='ladder'||!level&&ghost&&isUp(o);
+ let same='',edited='',added='',count=0,removed=0,created=0;
+ for(const o of reference.list){
+  if(!onFloor(o))continue;
+  const q=current.get(o.id),gone=!q||!onFloor(q),different=gone||visualChange(o,q);
+  if(gone)removed++;else if(different)count++;
+  if(different)edited+=referenceShape(o,gone?'gone':'edited',k);
+  else if(!onlyChanges)same+=referenceShape(o,'same',k)
+ }
+ for(const o of all){
+  const old=reference.index.get(o.id);
+  if(onFloor(o)&&(!old||!onFloor(old))){created++;added+=referenceShape(o,'new',k)}
+ }
+ if(!level){
+  const moved=Math.abs(reference.gap-p.gap)>.00001;
+  if(!onlyChanges)same+=ell(0,0,4.5,4.5,'none','#315f93',1.45/k);
+  if(!onlyChanges||moved)same+=ell(7.5+reference.gap,0,3,3,'none','#315f93',2/k,moved?dash:'')
+ }
+ const info=$('changeTally');
+ if(info){const msg=count||created||removed?'Изменено '+count+' · Добавлено '+created+' · Удалено '+removed:'На этом этаже без изменений';if(info.textContent!==msg)info.textContent=msg}
+ return '<g id="originalLayer" aria-hidden="true" pointer-events="none" opacity="'+((100-transparency)/100)+'">'+same+edited+added+'</g>'
+}
+
+function readingsUI(){return '<div class="readings">'+btn('areas',null,'Площади','Площадь юрт и помещений · A',showAreas?'active':'')+btn('dims',null,'Размеры','Габариты X × Y и длины стен · D',showDims?'active':'')+'</div>'}
+function toggles(){updateNavigation();syncCompareUI();for(let [n,b] of [['areas',showAreas],['dims',showDims]]){
+ document.querySelectorAll('[data-ac="'+n+'"]').forEach(el=>{el.classList.toggle('active',b);el.setAttribute('aria-pressed',String(b))});
+ let cb=$(n==='areas'?'showAreas':'showDims');if(cb)cb.checked=b
+ }}
+function figures(g){return fmt(g.w)+' × '+fmt(g.d)+' м'}
+function chip(g){const d=changedArea(g);return '<button class="metric" data-ac="room-'+g.id+'" title="Показать на плане"><span>'+esc(g.name)+'<small>'+figures(g)+'</small></span><b>'+fmt(g.area)+(d?'<span class="deltaTag '+d.sign+'">'+d.txt+' м²</span>':'')+'</b></button>'}
+function roomList(){return '<div class="metricList">'+rooms.map(chip).join('')+'</div>'+(roomMessage?'<div class="pad warn">'+roomMessage+'</div>':'')+'<p class="hint">Приблизьте план или выделите стену для показа длины в режиме «Размеры». Габариты по крайним точкам вдоль X и Y. Площадь по внутреннему контуру с учётом скруглений. Двери и штора считаются закрытыми.</p>'}
+let planView='all',cameraView={cube:'',walk:'home'};
+const panelKey='yurt-panels-v1';
+let folded={rooms:true};
+try{Object.assign(folded,JSON.parse(localStorage.getItem(panelKey)||'{}'))}catch{}
+function saveFold(key,closed){
+ folded[key]=closed;
+ try{localStorage.setItem(panelKey,JSON.stringify(folded))}catch{}
+}
+function panel(key,title,body,extra='',large=false){
+ const h=large?'h2':'h3',open=!folded[key];
+ return '<section class="sec fold"><div class="foldLine"><'+h+'><button type="button" class="foldBtn" data-fold="'+key+'" aria-controls="body-'+key+'" aria-expanded="'+open+'">'+title+'</button></'+h+'>'+extra+'</div><div class="foldBody" id="body-'+key+'"'+(open?'':' hidden')+'>'+body+'</div></section>'
+}
+$('info').addEventListener('click',e=>{
+ const b=e.target.closest('[data-fold]');if(!b)return;
+ const box=$(b.getAttribute('aria-controls')),closed=!box.hidden;
+ box.hidden=closed;b.setAttribute('aria-expanded',String(!closed));saveFold(b.dataset.fold,closed)
+});
+$('catalog').addEventListener('toggle',e=>{
+ const series=e.target;
+ if(!series.isConnected||series.tagName!=='DETAILS'||$('search').value.trim())return;
+ saveFold(series.dataset.group,!series.open)
+},true);
+function overview(){
+ if(!showAreas)return '<div class="area">'+circ().map(([x,y,R,id])=>'<span>'+(id==='A'?'Жилая':'Гостевая')+' юрта</span><b>Ø '+R*2+' м</b>').join('')+'</div>';
+ return '<div class="totals">'+circ().map(([x,y,R,id])=>'<button data-ac="jump-'+id+'" title="Площадь всего круга с перегородками. Приблизить юрту"><span>'+(id==='A'?'Жилая':'Гостевая')+' · Ø '+R*2+' м</span><strong>'+fmt(Math.PI*R*R)+' м²</strong></button>').join('')+'</div>'
+}
+function planNavigation(){
+ const buttons=[['A','Жилая'],['B','Гостевая'],['hall','Тамбур'],['patio','Терраса'],['all','Общий план']];
+ return panel('layout','Планировка','<div id="summaryYurts" data-areas="'+showAreas+'">'+overview()+'</div><div class="grid navViews">'+buttons.map(([key,title])=>btn('focus-'+key,null,title,title,'out')).join('')+'</div>',btn('help','help','','Справка'),true)
+}
+function updateNavigation(){
+ const box=$('summaryYurts');
+ if(box&&box.dataset.areas!==String(showAreas)){box.dataset.areas=String(showAreas);box.innerHTML=overview()}
+ for(const b of document.querySelectorAll('#info [data-ac^="focus-"],#info [data-ac^="go-"],#spotsBar button')){
+  const active=b.dataset.ac===(mode==='plan'?'focus-'+planView:'go-'+cameraView[mode]);
+  b.setAttribute('aria-pressed',String(active))
+ }
+}
+
+function roomFocus(id){
+ let g=rooms.find(g=>g.id===id);if(!g)return;
+ if(g.id.startsWith('auto-')){
+  let q={...g.label,id:uid()};edit(()=>objects().push(q));g=roomById.get(q.id)
+ }
+ if(!g)return;
+ tool='select';anchor=null;V.x=(g.minX+g.maxX)/2;V.y=(g.minY+g.maxY)/2;V.k=Math.min(225,Math.max(fullScale,Math.min((W-94)/(g.w+.85),(H-174)/(g.d+.8))));
+ topUI();choose(g.label.id);
+}
+function surfaceMarker(o){
+ if(compact.matches&&V.k<28&&sel!==o.id)return '';
+ const g=roomById.get(o.id),amount=g&&g.id===o.id?g:null,f=clamp(V.k*.214,11.35,18)/V.k;
+ let data=[],s='',k=V.k;
+ let patio=objects().find(q=>q.t==='terrace'&&Math.abs(local(q,o.x,o.y).x)<=q.w/2&&Math.abs(local(q,o.x,o.y).y)<=q.d/2);
+ let info=amount||(!g&&patio?{...patio,area:floorSq(patio)}:null);
+ if(labels||sel===o.id)data.push([o.name,f,o.c,620]);
+ if(info&&showAreas)data.push([(amount?'≈ ':'По габаритам · ')+fmt(info.area)+' м²',f*.98,'#09634f',700]);
+ if(amount){const d=changedArea(amount);if(d)data.push([d.txt+' м²',f*.91,d.diff>0?'#006440':'#ac352a',710])}
+ if(info&&showDims)data.push([figures(info),f*.90,'#984516',610]);
+ if(!data.length)return '';
+ let x=0,y=0;
+ if(info&&data.length>=2){
+ let width=Math.max(...data.map(([t,h])=>Math.max(3,t.length)*h*.56))+.33*f,height=f*1.22*data.length+.22*f;
+ if(g&&g.k===2&&g.w*k<110&&k<80&&o.x>8.6&&o.y<-1.1){x=-Math.max(0,width*.5-.40);y=-.12}
+ if(g&&o.name==='Подростковая'&&k<55)y=.18;
+ s+='<g pointer-events="none">'+rect(x-width/2,y-height/2,width,height,'#fffcf4f2','#c6d3c6',.72/k,.38*f)+'</g>'
+ }
+ for(let i=0;i<data.length;i++){let [t,h,c,b]=data[i];let txt=tx(x,y+(i-(data.length-1)/2)*f*1.22,t,h,c,b,data.length===1?'#fffef7':'');s+=t===o.name?txt:'<g pointer-events="none">'+txt+'</g>'}
+ return s
+}
+function measurements(all){
+ let k=V.k,s='',o=selected(),tint='#ac5222',font=clamp(.17*k,11.4,17)/k;
+ function badge(x,y,t,col=INK,q=font){
+  let w=(t.length*.56+1.3)*q;
+  return rect(x-w/2,y-q*.87,w,q*1.74,col,'none',0,.47*q)+tx(x,y,t,q,'#ffffff',620)
+ }
+ if(!level&&(showDims||showAreas)){
+  for(let [x,y,R,id] of circ()){
+    if(vx(x)<0||vx(x)>W)continue;let title=id==='A'?'Жилая':'Гостевая',text=title+'  ·  Ø '+R*2+' м'+(showAreas?'  ·  '+fmt(PI*R*R)+' м²':'');
+    let dx=id==='A'?-2.68:0,dy=id==='A'?-4.93:3.55;
+    let bx=x+dx,by=y+dy,tw=(text.length*.56+1.3)*font;
+    if(vx(bx)-tw*k/2<12)bx=V.x+(-W/2+12)/k+tw/2;
+    if(vx(bx)+tw*k/2>W-12)bx=V.x+(W/2-12)/k-tw/2;
+    if(Math.abs(bx-x)>R+.25)continue;
+    if(id==='B'&&vy(by)>H-105){by=y+R+.36;if(vy(by)>H-76&&vx(bx)+tw*k/2>W-225)continue;}
+    s+=badge(bx,by,text,'#20574b')
+  }
+ }
+ if(showDims){
+  for(let m of all){
+   if(!!isUp(m)!==!!level)continue;
+   let focus=m.id===sel&&!multi();
+   if(!['wall','screen'].includes(m.t)&&!(focus&&!memo.includes(m.t)))continue;
+   if(!focus&&(k<78||m.w*k<Math.max(47,font*k*4.6)))continue;
+   let off=m.d/2+(focus?17:11)/k,sw=m.w/2,txt=fmt(m.w)+' м',a=((m.a%360)+360)%360,rev=a>90&&a<270;
+   if(m.t==='wall'||m.t==='screen')off=Math.max(.10,off);
+   let dir=Math.sin(m.a*r)>.96||m.bound==='back'||m.name==='Стена прихожей'||m.name==='Между спальнями'?1:-1;
+   let y=off*dir;
+   let line=ln(-sw,y,sw,y,tint,1.05/k)+ln(-sw,y-4/k,-sw,y+4/k,tint,1.4/k)+ln(sw,y-4/k,sw,y+4/k,tint,1.4/k);
+   let rotation=rev?180:0;
+   line+='<g transform="translate(0 '+y+') rotate('+rotation+')">'+tx(0,0,txt,font*.92,tint,650,'#fffdf5')+'</g>';
+   if(focus&&!isLine(m)&&!opening(m))line+=tx(0,m.d/2+font*1.3,figures(m),font,tint,700,'#fffdf5');
+   s+=groupAt(m,line)
+  }
+ }
+ if(level&&(showAreas||showDims))for(let m of all.filter(q=>q.t==='loft')){
+  let pos=P(m,0,-m.d/2),old=reference?.index.get(m.id),d=comparing()&&showAreas?deltaRow(m.name,old?floorSq(old):null,floorSq(m)):null;s+=badge(pos.x,pos.y-26/k,[showAreas?fmt(floorSq(m))+' м²':'',d?.diff?d.txt+' м²':'',showDims?figures(m):''].filter(Boolean).join('  ·  '),'#815133')
+ }
+ return '<g pointer-events="none">'+s+'</g>'
+}
+function liveRead(){
+ areaCache=areas();
+ updateDeltaPanel();
+ let w=document.querySelector('[data-f="w"]');if(w&&selected())w.value=fix(selected().w,3);
+}
+function liveContent(){
+ let o=selected();if(!o)return '';
+ if(o.t=='label')return roomById.has(o.id)?chip(roomById.get(o.id)):'';
+ if(!['wall','screen'].includes(o.t))return '';
+ let cells=rooms.filter(g=>{let [a,b]=ends(o);return g.minX<=Math.max(a.x,b.x)+.20&&g.maxX>=Math.min(a.x,b.x)-.20&&g.minY<=Math.max(a.y,b.y)+.20&&g.maxY>=Math.min(a.y,b.y)-.20});
+ return '<div class="line"><h3>Рядом со стеной</h3><span class="tag">≈ м²</span></div>'+cells.map(chip).join('')+(roomMessage?'<div class="hint">'+roomMessage+'</div>':'')
+}
+
+
+const vx=(x)=>W/2+(x-V.x)*V.k,vy=y=>H/2+(y-V.y)*V.k,pt=(x,y)=>({x:V.x+(x-W/2)/V.k,y:V.y+(y-H/2)/V.k});
+function fit(which='all',markView=true){if(markView){planView=which;updateNavigation()}let X=p.gap+7.5,T=objects().find(o=>o.t=='terrace'),top=Math.min(-4.65,T?T.y-T.d/2-1.10:-p.front-.7),bot=4.75;let f={all:[(X-1.5)/2,(top+bot)/2,X+8.45,bot-top],A:[0,0,9.95,9.85],B:[X,0,6.85,6.85],hall:[X/2+.6,0,X-5.3,6.2],loft:[1.15,1.3,6,5.25],patio:[T?.x||7,T?.y||-4.65,(T?.w||11.75)+1,(T?.d||4)+2.35]}[which];V={x:f[0],y:f[1]+.17,k:Math.max(4,Math.min((W-(compact.matches?8:35))/f[2],(H-(compact.matches?(H<430?98:152):146))/f[3]))};fullScale=which=='all'?V.k:fullScale;draw()}
+let fullScale=40;
+const path=(d,c=INK,w=.023,fill='none',more='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round" '+more+'/>',rect=(x,y,w,h,c,s=INK,l=.018,rx=.025)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="'+rx+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+l+'"/>',ell=(x,y,u,v,c,s=INK,l=.018)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+u+'" ry="'+v+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+l+'"/>',ln=(x,y,X,Y,c=INK,w=.023,m='')=>path('M'+x+' '+y+'L'+X+' '+Y,c,w,'none',m),tx=(x,y,str,size,color=INK,bold=550,fill='')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="'+bold+'" fill="'+color+'" '+(fill?'stroke="'+fill+'" stroke-width="'+size*.29+'" paint-order="stroke" stroke-linejoin="round"':'')+'>'+esc(str)+'</text>',groupAt=(o,s,a='')=>'<g transform="translate('+o.x+' '+o.y+') rotate('+o.a+')" '+a+'>'+s+'</g>',dash='stroke-dasharray=".1 .075"';
+function glyph(o,icon=false){
+ let {t,w,d,c}=o,u=w/2,v=d/2,b='#58675d',z='#fffaf0',s='',rw=(c1=c,rx=.035)=>rect(-u,-v,w,d,c1,b,.018,rx),L=(x,y,X,Y,col=b,th=.017)=>ln(x*w,y*d,X*w,Y*d,col,th);
+ if(t=='label'||t=='note'||t=='measure')return icon?tx(0,0,t=='label'?'Aa':t=='note'?'✎':'↔',.45):'';
+ if(t=='terrace'){s=rw();for(let y=-v+.16;y<v;y+=.16)s+=ln(-u,y,u,y,'#b4956f',.009);return s}
+ if(t=='shade'){s=path('M'+(-u)+' '+(-v)+'h'+w+'v'+d+'h-'+w+'Z',INK,.022,'none',dash);for(let i of [-1,1])for(let j of [-1,1])s+=rect(i*u-.065,j*v-.065,.13,.13,INK);return s}
+ if(t=='screen')return ln(-u,0,u,0,c,.034,dash);
+ if(t=='wall'||t=='tv')return rw(c,0);
+ if(t=='loft')return path('M'+(-u)+' '+(-v)+'H'+(o.cut?.2*w:u)+(o.cut?'L'+u+' '+(-v+.18*d):'')+'V'+v+'H'+(-u)+'Z','#ab672b',.033,'#e8c99e');
+ if(opening(o)){
+ if(t=='window'&&(o.host=='A'||o.host=='B')){
+ let R=o.host=='A'?4.5:3,aa=Math.min(Math.PI-.001,w/(2*R)),ex=R*Math.sin(aa),ey=R*(1-Math.cos(aa)),arc='M'+(-ex)+' '+ey+' A'+R+' '+R+' 0 0 1 '+ex+' '+ey;
+ return path(arc,'#fffefa',.14)+path(arc,'#338e98',.098)+path(arc,'#e1f9f8',.052)
+ }
+ let s=rect(-u,-.091,w,.182,'#faf9f2','none');
+ if(t=='window')return s+rect(-u,-.044,w,.088,'#ebffff','#318e94',.026,.008);
+ if(t=='slide')return s+ln(-u,-.075,0,-.075,c,.05)+ln(-.02,.04,u,.04,c,.05);
+ return '<g transform="scale('+(o.rev?-1:1)+' '+(o.flip?-1:1)+')">'+s+ln(-u,0,-u,w,INK,.034)+path('M'+u+' 0A'+w+' '+w+' 0 0 1 '+(-u)+' '+w,'#829589',.014)+'</g>'}
+ if(t=='bed'){s=rw(c,.055)+rect(-u+.035,-v+.045,w-.07,d*.27,z,b,.015,.05);
+ let n=w>1.25?2:1;for(let i=0;i<n;i++)s+=rect(-u+.06+i*(w-.08)/n,-v+.094,(w-.10)/n-.04,.32,z,b,.013,.055);
+ return s+L(-.5,-.211,.5,-.211)+L(-.5,.23,.5,.23,'#ffffffaa',.07)}
+ if(t=='sofa'||t=='arm'||t=='chair'){s=rw(c,Math.min(w,d)*.16)+rect(-u+.04,-v+.018,w-.08,d*.21,c,b,.015,.05);if(t!='chair')s+=rect(-u+.016,-v+d*.225,.104,d*.72,c,b,.013)+rect(u-.12,-v+d*.225,.104,d*.72,c,b,.013);if(t=='sofa')s+=L(0,-.27,0,.49);return s}
+ if(t=='round'||t=='tank')return ell(0,0,u,v,c);
+ if(t=='plant'){for(let i=0;i<8;i++)s+='<g transform="rotate('+45*i+')">'+ell(.14*u,-.42*v,.47*u,.6*v,i%2?c:'#85a78c','none')+'</g>';return s+ell(0,0,.42*u,.42*v,c,'none')}
+ if(t=='wc')return ell(0,.06*d,u*.94,.42*d,z)+ell(0,.09*d,u*.66,.28*d,WET)+rect(-u,-v,w,d*.245,c);
+ if(t=='ladder'){let h=icon?1.13:d;s=rect(-u,-h/2,w,h,'#fae1bf','#a95626',.025,.01);for(let j=0;j<(icon?6:2);j++){let y=-h/2+h*(j+.5)/(icon?6:2);s+=ln(-u,y,u,y,'#a55624',.024)}return s+rect(-u,-h/2,.055,h,c,INK,.01)+rect(u-.055,-h/2,.055,h,c,INK,.01)}
+ s=rw();if(['desk','kitchen','cab','ward','bench','oven','fridge','shelf'].includes(t))s+=L(-.49,.41,.49,.41);
+ if(t=='shelf'||t=='ward')for(let j=1;j<3;j++)s+=L(j/3-.5,-.5,j/3-.5,.49);
+ if(t=='bath'||t=='oven'||t=='fridge')s+=L(-.45,-.45,.45,.45);
+ if(t=='bath')s+=L(.45,-.45,-.45,.45)+ell(0,0,.05,.05,b);
+ if(t=='sink'||t=='basin')s+=rect(-u*.76,-v*.70,w*.76,d*.70,'#e8f4ef',b,.012,.08)+ell(0,-v*.6,.035,.035,b);
+ if(t=='hob')for(let i of [-1,1])for(let j of [-1,1])s+=ell(i*w*.222,j*d*.22,w*.14,w*.14,'none',b,.019);
+ if(t=='washer'||t=='stove')s+=ell(0,0,u*.53,u*.53,z)+L(-.35,.39,.35,.39,b,.042);
+ if(t=='steps')for(let i=1;i<4;i++)s+=L(-.5,-.5+i/4,.5,-.5+i/4);
+ return s
+}
+const layer=o=>o.t=='terrace'?-5:o.t=='rug'?-3:o.t=='loft'?-2:isLine(o)?0:opening(o)?1:o.t=='shade'?4:memo.includes(o.t)?5:o.t=='ladder'?3:2;
+function marker(o){
+ let f=clamp(V.k*.21,11.4,17)/V.k,t=o.t==='measure'?fmt(o.w)+' м':o.name;
+ if(o.t=='label')return surfaceMarker(o);
+ if(o.t=='note')return ell(0,0,f*.85,f*.85,o.c,'#fff',.04)+tx(0,0,'!',f*1.16,'#fff',700)+tx(0,-f*1.65,t.slice(0,32),f,'#9b461d',650,'#fffae7');
+ let u=o.w/2;return ln(-u,0,u,0,'#a54721',2/V.k)+ln(-u,-.1,-u,.1,'#a54721')+ln(u,-.1,u,.1,'#a54721')+'<g transform="rotate('+(Math.cos(o.a*r)<0?180:0)+')">'+tx(0,-f,t,f,'#9b471b',700,'#fff9e8')+'</g>'
+}
+function draw(){
+ if(mode!='plan'){render3();return}let k=V.k,unit=1/k;
+ let s='<defs><pattern id="grid" width="'+k+'" height="'+k+'" patternUnits="userSpaceOnUse" x="'+vx(0)+'" y="'+vy(0)+'"><path d="M'+k+' 0H0V'+k+'" fill="none" stroke="#bccbc1" stroke-width="1"/><circle cx="'+k/2+'" cy="'+k/2+'" r=".85" fill="#b9c9bf"/></pattern></defs>';
+ if(grid)s+='<rect width="100%" height="100%" fill="url(#grid)" opacity=".67"/>';
+ s+='<g transform="translate('+vx(0)+' '+vy(0)+') scale('+k+')">';
+ let order=objects().slice().sort((a,b)=>layer(a)-layer(b));
+ function item(o,dim=false){
+ let {w,d}=o,active=o.id===sel;
+ if(o.t==='label'&&!labels&&!showAreas&&!showDims&&!active)return '';
+ let art=memo.includes(o.t)?marker(o):glyph(o);
+ if(o.t=='loft'&&level&&labels){
+ for(let [x,y] of [[-.28,-.35],[.27,-.23],[-.29,.44],[.28,.44]]){
+  let q=P(o,x*w,y*d),h=headAt(q.x,q.y,o.z+o.h);
+  if(h<99)art+=tx(x*w,y*d,fmt(h)+' м',Math.min(14/k,w*.067),h<1?'#9a4222':'#604423',600,'#f9dfbb')
+ }}
+ if(o.t=='shade'&&!dim)art+=path('M'+(-w/2)+' '+(-d/2)+'h'+w+'v'+d+'h-'+w+'Z','transparent',Math.max(.09,9/k));
+ if(!dim&&!['label','note','shade'].includes(o.t)&&!(o.t==='window'&&['A','B'].includes(o.host)))art=rect(-w/2,-Math.max(d,10/k)/2,w,Math.max(d,10/k),'transparent','none')+art;
+ return groupAt(o,art,dim?'opacity=".23" pointer-events="none"':'data-id="'+o.id+'"')
+ }
+ for(let o of order.filter(o=>layer(o)<-3))s+=item(o,level);
+ let X=p.gap+7.5;
+ s+=rect(0,-p.front,X,p.front+p.back,'#f8f2e3','none')+rect(0,.55,X,p.back-.55,'#e4f0ea','none');
+ for(let [x,y,R] of circ())s+=ell(x,y,R,R,'#fffdf5',level?'#aab7aa':INK,.075);
+ const overlay=comparisonLayer(k,order);
+ if(level)s+='<g opacity=".8">';
+ for(let o of order.filter(o=>!isUp(o)&&o.t!=='terrace'&&!memo.includes(o.t)))s+=item(o,!!level);
+ if(level)s+='</g>';
+ if(level||ghost)for(let o of order.filter(o=>isUp(o)&&!memo.includes(o.t)))s+=item(o,!level);
+ if(level){for(let o of order.filter(o=>o.t=='ladder'))s+=groupAt(o,glyph(o),'pointer-events="none"')}
+ s+=overlay;
+ for(let o of order.filter(o=>memo.includes(o.t)))if(!isUp(o)||level||ghost)s+=item(o,!!isUp(o)!==!!level);
+ if(!level&&(labels||showDims||showAreas))for(let v of virtual)s+=groupAt(v,surfaceMarker(v),'pointer-events="none"');
+ s+=measurements(order);
+ let o=selected();
+ if(multi()||drag?.box&&drag.moved)s+=setOverlay(k);
+ else if(o&&!!level===!!isUp(o)){
+ let u=o.w/2+.04,v=Math.max(o.d/2+.04,6/k),col='#00735d',f=(compact.matches?8:5.5)/k,point=(x,y,a)=>'<g data-handle="'+a+'" style="cursor:grab">'+ell(x,y,f,f,'white',col,1.8/k)+'</g>';
+ let part=rect(-u,-v,u*2,v*2,compact.matches?'transparent':'none',col,1.9/k,.04);
+ if(isLine(o)&&!o.bound)part+=point(-o.w/2,0,'0')+point(o.w/2,0,'1');
+ else if(!opening(o)&&!o.bound&&!memo.includes(o.t)){
+  part+=ln(0,-v,0,-v-23/k,col,1.5/k)+point(0,-v-23/k,'rotate')+point(u,v,'size')
+ }
+ s+=groupAt(o,part,'data-edit-overlay="true" data-id="'+o.id+'"');
+ }
+ if(anchor&&mouse){let h=dist(mouse.x-anchor.x,mouse.y-anchor.y);s+='<g data-edit-overlay="true">'+ln(anchor.x,anchor.y,mouse.x,mouse.y,'#bb5a25',tool=='wall'?.12:2/k)+tx((anchor.x+mouse.x)/2,(anchor.y+mouse.y)/2-.22,fmt(h)+' м',14/k,'#a04f1b',600,'white')+'</g>'}
+ s+='</g>';
+ let bar=k*(k<60?2:1);if(!compact.matches||W>1100)s+='<g pointer-events="none">'+ln(19,H-112,19+bar,H-112,INK,2)+ln(19,H-116,19,H-108,INK,2)+ln(19+bar,H-116,19+bar,H-108,INK,2)+tx(19+bar/2,H-125,(k<60?'2':'1')+' м',12,INK,600,'#f4f4ef')+'</g>';
+ board.innerHTML=s;updateDeltaPanel();let b=$('percentage');if(b)b.textContent=Math.round(V.k/fullScale*100)+'%';
+}
+
+
+let full=false,fileTitle='',restoreError=false;
+function toast(text,ms=3300){$('toast').hidden=false;$('toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,ms)}
+function title(){if(document.activeElement!==$('pname'))$('pname').value=p.name;$('status').textContent=(dirty?'Есть правки · ':'')+(fileTitle||'Черновик в браузере');document.title=p.name+' · Планировщик '+plannerVersion}
+function historyUI(){for(let [n,v] of [['undo',historyBack],['redo',future]])document.querySelector('[data-ac="'+n+'"]').disabled=!v.length}
+function state(){return JSON.stringify(p)}
+function commit(old){
+ sync();if(old===state())return;
+ historyBack.push(old);if(historyBack.length>80)historyBack.shift();future=[];mark();refresh()
+}
+function mark(){dirty=true;try{localStorage.setItem(ukey,state())}catch{toast('Автосохранение недоступно. Сохраните JSON на диск.')}title()}
+function edit(fn){let before=state();fn();commit(before)}
+function documentHistory(){return {json:state(),openingPlan,reference,compareOn,handle,fileTitle}}
+function undo(back=true){let a=back?historyBack:future,b=back?future:historyBack;if(!a.length)return;const entry=a.pop();
+ if(typeof entry==='string'){b.push(state());p=JSON.parse(entry)}
+ else{b.push(documentHistory());p=JSON.parse(entry.json);({openingPlan,reference,compareOn,handle,fileTitle}=entry);deltaCache=null;peek=false}
+ sel='';picked.clear();anchor=null;mark();refresh()}
+function menu(){
+ $('actions').innerHTML=btn('undo','undo','','Отменить · Ctrl+Z')+btn('redo','redo','','Повторить · Ctrl+Y')+sep+btn('open','open','Открыть','Открыть проект JSON')+btn('save','save','Сохранить','Сохранить проект · Ctrl+S','primary')+btn('more','more','','Файлы и справка');historyUI();
+ $('menu').innerHTML=btn('changes','note','Мои правки')+btn('saveas','copy','Сохранить вариант…')+btn('snapshot-menu','shot','Скриншот вида · P','Сохранить текущий вид в PNG')+btn('export','image','Скачать план PNG')+btn('reset','home','Исходная планировка')+sep+btn('help','help','Как пользоваться');
+ $('searchBox').insertAdjacentHTML('afterbegin',ico('search'));
+ $('work').insertAdjacentHTML('beforeend',btn('collapse','fit','','Скрыть панели · F','out').replace('<button','<button id="collapse"'));
+}
+function catalog(){
+ let q=$('search').value.toLowerCase().trim(),h='',n=0;
+ for(let [g,arr] of Object.entries(groups)){
+ let items=arr.filter(t=>cat[t].name.toLowerCase().includes(q));if(!items.length)continue;
+ let groupKey='cat-'+g;
+ h+='<details data-group="'+esc(groupKey)+'" '+(q||!(folded[groupKey]??(n>=13))?'open':'')+'><summary>'+g+'</summary><div class="grid">';
+ for(let t of items){
+ let o=cat[t],scale=t==='ladder'?1.9:t=='door'?1.8:Math.max(o.w,o.d*1.4,.74);
+ h+='<button draggable="true" class="tile" data-type="'+t+'" title="Перетащите на план или нажмите"><svg viewBox="'+[-scale*.57,-scale*.39,scale*1.14,scale*.78].join(' ')+'"><g transform="translate(0 '+(t=='door'?-.42:0)+')">'+glyph(o,true)+'</g></svg>'+o.name+'</button>';n++}
+ h+='</div></details>'}
+ $('catalog').innerHTML=h||'<p class="hint">Ничего не найдено</p>';$('count').textContent=n+' видов'
+}
+function topUI(){
+ const active=b=>b?'active':'';
+ $('modes').innerHTML=[['plan','План 2D'],['cube','Модель 3D'],['walk','Внутри']].map(([m,t])=>btn('mode-'+m,m,t,t,active(m===mode))).join('');
+ board.hidden=mode!='plan';glc.hidden=!board.hidden;
+ $('tools').innerHTML=mode==='plan'?[['select','Выбор','Выбрать и двигать · V'],['box','Рамка','Выделить рамкой · B'],['pan','Сдвиг','Сдвиг плана · пробел'],['wall','Стена','Стена по двум точкам · W'],['ruler','Линейка','Измерить · M'],['note','Заметка','Оставить заметку · N']].map(([t,l,h])=>btn('tool-'+t,t,l,h,active(tool===t))).join('')+readingsUI():mode=='cube'?btn('roof','home',roof?'Снять крышу':'Крыша','Купола и навес',active(roof))+btn('slice','level','Срез','Показать мебель за стенами',active(slice))+btn('place','target','Встать на план','Поставить камеру в 2D'):btn('place','target','Точка обзора','Поставить камеру в 2D')+btn('go-home','home','Кухня','Вернуться в гостиную');
+ if(mode!=='plan')$('tools').insertAdjacentHTML('beforeend',sep+btn('snapshot','shot','Скриншот','Скриншот · PNG без панелей · P','shotBtn'));
+ $('layers').innerHTML=mode==='plan'?btn('floor0',null,'Первый этаж','Первый этаж',active(!level))+btn('floor1',null,'Антресоль','Антресоль',active(level)):'<select id="where" aria-label="Область просмотра"><option value="">Перейти к…</option>'+Object.entries(spots()).map(([k,s])=>'<option value="'+k+'">'+s[0]+'</option>').join('')+'</select>';
+ if(mode==='plan')$('layers').insertAdjacentHTML('beforeend',sep+btn('compare','compare','Сравнить','Наложить исходный план · удерживайте Tab для быстрого просмотра','compareToggle'));
+ $('zoom').innerHTML=btn('out','minus','','Отдалить')+(mode=='plan'?'<button id="percentage" data-ac="fit" title="Весь план">100%</button>':'')+btn('in','plus','','Приблизить')+sep+btn('fit','fit','','Весь план · 0');
+ board.style.cursor=tool=='pan'?'grab':tool=='select'?'default':'crosshair';
+ $('hint').textContent=mode=='plan'?({select:'Shift + щелчок — добавить   ·   Рамка — с пустого места   ·   Пробел — сдвиг',box:'Обведите предметы целиком · Shift — добавить к выделению',pan:'Потяните план мышью',wall:'Укажите начало и конец стены · Shift — по прямой',ruler:'Отметьте две точки · Esc — отменить',note:'Нажмите в нужном месте и введите текст',camera:'Нажмите на плане, где хотите встать'}[tool]||('Выберите место · '+(cat[tool]?.name||''))):mode=='cube'?'Левая кнопка — вращать · Правая — сдвигать · Колесо — масштаб':'W A S D или стрелки — идти · Потяните мышью, чтобы осмотреться';
+ $('coords').textContent='';document.body.classList.toggle('view3',mode!=='plan');toggles();touchBar();
+}
+function field(name,t,n,min=.01,max=25,step=.01){return '<label>'+t+'<input data-f="'+name+'" type="number" step="'+step+'" min="'+min+'" max="'+max+'" value="'+fix(n,3)+'"></label>'}
+const check=(id,t,v)=>'<label><input id="'+id+'" type="checkbox" '+(v?'checked':'')+'>'+t+'</label>',opt=(v,t,x)=>'<option value="'+v+'" '+(v==x?'selected':'')+'>'+t+'</option>',section=(s)=>'<section class="sec">'+s+'</section>',pair=(a,b)=>'<div class="grid">'+a+b+'</div>';
+function info(){
+ let o=selected(),s='';
+ if(mode!=='plan'){
+ s=panel('review',mode=='walk'?'Вид изнутри':'Объёмная модель','<p class="hint">'+(mode=='cube'?'Потяните, чтобы повернуть модель. Для обзора комнат снимите крышу и включите срез стен.':'Двигайтесь джойстиком или клавишами WASD. Потяните, чтобы осмотреться. Стены проходимы.')+'</p>'+btn('place','target','Выбрать точку на плане','Указать положение камеры','out')+btn('mode-plan','plan','Редактировать в 2D','Редактировать в 2D','primary'));
+ s+=panel('spots','Перейти к виду',''+Object.entries(spots()).map(([k,b])=>btn('go-'+k,'walk',b[0],b[0],'out')).join(''));
+ s+=panel('heights','Высоты для эскиза',''+pair(field('eave','Стена, м',p.eave,1.8,3.8,.05),field('peak','Купол 9 м',p.peak,3,7,.05))+'<p class="hint">Высота каркаса условная. Подъём крыши малой юрты принят пропорционально диаметру.</p>'+clearance());
+ }else if(multi()){
+ s=multiInfo(members())
+ }else if(o){
+ let editBox='<label>Название<input maxlength="80" data-f="name" value="'+esc(o.name)+'"></label>';
+ if(!level&&['wall','label','screen'].includes(o.t))editBox+='<div id="liveRooms">'+liveContent()+'</div>';
+ if(o.t=='note')editBox+='<label>Текст заметки<textarea data-f="text" maxlength="1600" rows="5">'+esc(o.text||'')+'</textarea></label>';
+ if(!o.bound&&!['note','label'].includes(o.t)){
+ let w=field('w',isLine(o)?'Длина, м':'Ширина, м',o.w,.05,30);
+ let d=field('d',isLine(o)?'Толщина, м':'Глубина, м',o.d,.01,20);
+ editBox+=opening(o)||o.t=='measure'?w:pair(w,d);
+ if(o.t!='measure')editBox+=pair(field('h','Высота, м',o.h,.01,6),field('z','От пола, м',o.z,-.6,6));
+ if(isLine(o)&&!o.bound)editBox+='<p class="hint">Потяните за конец отрезка, чтобы изменить длину и направление.</p>';
+ if(o.t==='ladder'||o.t==='loft')editBox+=clearance();
+ }
+ if(o.bound)editBox+='<div class="pad">Положение внешней стены задаётся в размерах тамбура.</div>'+field(o.bound,'От оси юрт, м',p[o.bound],1.6,2.93);
+ else if(o.host){
+ editBox+=field('at',get(o.host)?'По стене, %':'По окружности, °',get(o.host)?o.at*100:o.at,-360,360,.1)+'<p class="hint">Проём следует за стеной. Потяните его к другой стене для переноса.</p>';
+ }else{
+ editBox+=pair(field('x','Центр X, м',o.x,-35,35),field('y','Центр Y, м',o.y,-35,35));
+ if(!['note','label'].includes(o.t))editBox+='<div class="row">'+field('a','Поворот, °',o.a,-720,720,1)+btn('rot','rot','90°','Повернуть · R','out')+'</div>';
+ if(opening(o))editBox+='<p class="pad warn">Пододвиньте проём к стене для привязки.</p>'}
+ if(o.t==='door')editBox+=pair(btn('flip',null,'Открывание','','out'),btn('rev',null,'Петли','','out'));
+ if(o.t==='screen')editBox+=check('screenOpen','Штора собрана',o.open);
+ if(o.t==='loft')editBox+=check('cut','Скошенный угол',o.cut)+'<p class="hint">Площадка и кресла редактируются по отдельности. Верх настила '+fmt(o.z+o.h)+' м.</p>';
+ if(o.t==='loft')editBox+='<div class="pad">Площадь настила '+fmt(floorSq(o))+' м²</div>';
+  if(o.t==='terrace'||o.t==='shade'||o.t=='rug')editBox+='<div class="pad">По габаритам '+fmt(o.w*o.d,1)+' м²</div>';
+ if(!memo.includes(o.t)&&!o.bound)editBox+='<div class="row"><input aria-label="Цвет" type="color" data-f="c" value="'+o.c+'" style="width:39px">'+[OAK,LINEN,SAGE,'#8faeb8','#c88464','#486155'].map(c=>'<button class="swatch" style="background:'+c+'" data-color="'+c+'" title="Цвет '+c+'"></button>').join('')+'</div>';
+ let quick=kitchenSet();
+ if(quick.length>1&&quick.includes(o))editBox=btn('kitchenSet','bundle','Выделить кухню · '+quick.length,'Выбрать модули исходной кухни','out groupBtn')+editBox;
+ if(!o.bound)editBox='<p class="hint">'+(compact.matches?'Перетащите выбранный предмет на плане. Для выделения нескольких используйте «Рамку».':'Shift + щелчок по другому предмету добавит его к выделению.')+'</p>'+editBox;
+ s=panel('edit','Выбрано',editBox,btn('deselect','close','','Снять выделение'));
+ if(!o.bound)s+=panel('actions','Действия','<div class="line">'+btn('copy','copy','Копия','Копировать · Ctrl+D','out')+btn('del','del','Удалить','Удалить · Del','red out')+'</div>'+(!['label','note'].includes(o.t)?'<label>Комментарий<textarea data-f="comment" maxlength="1600" rows="2" placeholder="Идея или вопрос…">'+esc(o.comment||'')+'</textarea></label>':''));
+ s+=panel('coordinates','Координаты','<p class="hint">Начало координат в центре жилой юрты. X направлен вправо, Y вниз. Стрелки сдвигают объект на 1 см, с Shift — на 10 см.</p>')
+ }else{
+ let ns=objects().filter(o=>o.t==='note'||o.comment);
+ s=planNavigation()+'<section id="areaCompare" hidden></section>'+groupsPanel();
+ if(!level)s+=panel('rooms','Помещения',roomList(),'<span class="tag roomCount">'+rooms.length+'</span><span class="tag roomUnit">≈ м²</span>');
+ else s+=panel('loft','Антресоль','<p class="hint">На этом слое меняются настил и мебель наверху. Лестница доступна на первом этаже. Наведите мышь на настил, чтобы увидеть высоту до ската внизу экрана.</p>'+clearance()+btn('focus-loft','target','Приблизить','Приблизить','out'));
+ s+=panel('view','Вид плана','<label>Шаг перемещения<select id="snap">'+[[0,'Свободно'],[.01,'1 см'],[.05,'5 см'],[.1,'10 см'],[.25,'25 см']].map(([a,b])=>opt(a,b,snap)).join('')+'</select></label>'+check('grid','Сетка 1 м',grid)+check('labels','Названия комнат',labels)+check('showAreas','Площади на плане',showAreas)+check('showDims','Размеры на плане',showDims)+check('ghost','Контур антресоли',ghost)+compareTools());
+ s+=panel('hallSize','Размеры тамбура',''+field('gap','Между юртами, м',p.gap,3.5,10,.05)+pair(field('front','До фасада, м',p.front,1.55,2.94),field('back','До задней, м',p.back,1.55,2.94))+'<div class="hint">Глубина от общей оси в обе стороны. Всего '+fmt(p.front+p.back)+' м. После изменения проверьте мебель.</div>');
+ s+=section(btn('changes','note','Мои правки','Сравнение с исходной версией','out'));
+ if(ns.length)s+=panel('notes','Заметки',''+ns.map(o=>'<button class="out" style="white-space:normal" data-ac="choose-'+o.id+'">'+esc(o.name)+'</button>').join(''));
+ s+=panel('tips','Подсказки','<p class="hint">Выберите предмет в каталоге и укажите место на плане. Редактор не проверяет строительные нормы.</p>')
+ }
+ if(mode==='plan'&&o)s+='<section id="areaCompare" hidden></section>'+panel('comparison','Сравнение',compareTools());
+ $('info').innerHTML=s;updateNavigation();syncCompareUI();updateDeltaPanel();touchHint()
+}
+function headAt(x,y,base){
+ let D=dist(x,y),q=dist(x-p.gap-7.5,y),f=1;
+ if(D>4.5&&q>3)return 1e4;
+ if(q<=3){D=q;f=2/3}
+ return p.eave+(p.peak-p.eave)*f*clamp((4.5*f-D)/(3.8*f),0,1)-base
+}
+function clearance(){let L=selected()?.t==='ladder'?selected():objects().find(o=>o.t==='ladder'),deck=objects().find(o=>o.t=='loft');if(!L)return '';
+ let h=headAt(L.x,L.y,deck?deck.z+deck.h:L.z+L.h);
+ return h>99?'':'<div class="pad warn"><b>До ската у лестницы ≈ '+fmt(h)+' м</b><br>От уровня настила. Расчёт по условному профилю без толщины стропил. Нужен разрез юрты.</div>'}
+// A temporary selection belongs to the view. Only named groups live in the project.
+let picked=new Set();
+function selectable(o){return o&&!o.bound&&!!isUp(o)===!!level}
+function members(){return sel&&picked.has(sel)?objects().filter(o=>picked.has(o.id)):selected()?[selected()]:[]}
+function multi(){return !!sel&&picked.size>1&&picked.has(sel)}
+function expandMembers(items){
+ const ids=new Set(items.map(o=>o.groupId).filter(Boolean)),set=new Set(items);
+ return objects().filter(o=>selectable(o)&&(set.has(o)||ids.has(o.groupId)))
+}
+function selectItems(items){
+ const list=items.length===1&&items[0].bound?items:expandMembers(items);
+ picked=new Set(list.map(o=>o.id));sel=list[0]?.id||''
+}
+function showItems(items){selectItems(items);info();$('info').scrollTop=0;draw()}
+function wholeGroup(list){return list.length>1&&list[0].groupId&&list.every(o=>o.groupId===list[0].groupId)}
+function kitchenSet(){
+ const ids=new Map(baseline.objects.filter(o=>['fridge','kitchen','sink','hob','oven'].includes(o.t)).map(o=>[o.id,o.t]));
+ return objects().filter(o=>ids.get(o.id)===o.t&&selectable(o))
+}
+function newGroupName(list){
+ const base=kitchenSet();
+ if(base.length>1&&base.every(o=>list.includes(o)))return list.some(o=>o.t==='wall')?'Кухня со стеной':'Кухня';
+ const used=new Set(objects().map(o=>o.groupName));let i=1;while(used.has('Группа '+i))i++;return 'Группа '+i
+}
+function groupAction(remove=false){
+ const list=members();if(list.length<2)return;
+ if(remove){
+  if(!list.some(o=>o.groupId))return;
+  edit(()=>{for(let o of list){delete o.groupId;delete o.groupName}selectItems([])});
+  toast('Группа разобрана. Предметы остались на месте.');return
+ }
+ if(wholeGroup(list))return;
+ const id=uid(),name=newGroupName(list);
+ edit(()=>{for(let o of list){o.groupId=id;o.groupName=name}});
+ toast('Группа «'+name+'» создана')
+}
+function boundsOf(list){
+ let x=Infinity,y=Infinity,x2=-Infinity,y2=-Infinity;
+ for(const o of list){
+  const c=Math.abs(Math.cos(o.a*r)),s=Math.abs(Math.sin(o.a*r)),dx=(c*o.w+s*o.d)/2,dy=(s*o.w+c*o.d)/2;
+  x=Math.min(x,o.x-dx);x2=Math.max(x2,o.x+dx);y=Math.min(y,o.y-dy);y2=Math.max(y2,o.y+dy)
+ }
+ return {x,y,x2,y2,w:x2-x,d:y2-y,cx:(x+x2)/2,cy:(y+y2)/2}
+}
+function saveSetPose(list){
+ const ids=new Set(list.map(o=>o.id)),links=new Map();
+ for(const o of list.filter(o=>o.t==='wall')){
+  for(const {other,pair,ref} of joints(o)){
+   if(ids.has(other.id)||other.bound||other.groupId)continue;
+   if(!links.has(other.id))links.set(other.id,{other,pair,move:[false,false],orig:copy(other)});
+   ref.forEach((v,i)=>{if(v!=null)links.get(other.id).move[i]=true})
+  }
+ }
+ return {ids,list,orig:list.map(copy),bounds:boundsOf(list),links:[...links.values()],areas:list.some(o=>['wall','screen','label'].includes(o.t))}
+}
+function placeSet(pose,dx,dy,rotate=false,free=false){
+ const {cx,cy}=pose.bounds;
+ function move(q){return {x:fix((rotate?cx-(q.y-cy):q.x)+dx,9),y:fix((rotate?cy+(q.x-cx):q.y)+dy,9)}}
+ const reset=!rotate&&!dx&&!dy;
+ pose.list.forEach((o,i)=>{
+  let old=pose.orig[i];
+  if(reset){Object.assign(o,old);return}
+  Object.assign(o,move(old));if(rotate)o.a=(old.a+90)%360;
+  if(opening(o)&&!pose.ids.has(old.host))o.host=null
+ });
+ for(let {other,pair,orig,move:flags} of pose.links){
+  if(reset||free)Object.assign(other,orig);
+  else segment(other,...pair.map((q,i)=>flags[i]?move(q):q))
+ }
+ sync()
+}
+function adjustSet(dx,dy,rotate=false){
+ const pose=saveSetPose(members());edit(()=>placeSet(pose,dx,dy,rotate))
+}
+function duplicateSet(){
+ const list=members(),newIds=new Map(list.map(o=>[o.id,uid()])),groupIds=new Map();
+ if(objects().length+list.length>2000){toast('В проекте слишком много объектов для копирования.');return}
+ edit(()=>{
+  const result=list.map(o=>{
+   const t={...o,id:newIds.get(o.id),x:o.x+.25,y:o.y+.25};
+   if(opening(t))t.host=newIds.get(o.host)||null;
+   if(t.groupId){if(!groupIds.has(t.groupId))groupIds.set(t.groupId,uid());t.groupId=groupIds.get(t.groupId);t.groupName=t.groupName.slice(0,68)+' · копия'}
+   return t
+  });
+  objects().push(...result);selectItems(result)
+ })
+}
+function deleteSet(){
+ const ids=new Set(picked);
+ edit(()=>{p.objects=objects().filter(o=>!ids.has(o.id));for(let o of objects())if(ids.has(o.host))o.host=null;selectItems([])})
+}
+function groupsPanel(){
+ const reps=new Map();
+ for(let o of objects())if(selectable(o)&&o.groupId&&!reps.has(o.groupId))reps.set(o.groupId,o);
+ if(!reps.size)return '';
+ return panel('savedGroups','Группы',[...reps.values()].map(o=>btn('selectset-'+o.id,'bundle',esc(o.groupName),'Выбрать группу «'+o.groupName+'»','out listGroup')).join(''))
+}
+function multiInfo(list){
+ const same=wholeGroup(list),b=boundsOf(list),hasGroups=list.some(o=>o.groupId);
+ let body='<div class="selectionTitle"><strong>'+(same?'Группа':'Выделено')+' · '+list.length+'</strong>'+btn('deselect','close','','Снять выделение · Esc')+'</div>';
+ if(same)body+='<label>Название группы<input id="groupName" maxlength="80" value="'+esc(list[0].groupName)+'"></label>';
+ body+='<div class="selectionSize"><span>Габариты</span><b>'+figures(b)+'</b></div>';
+ if(!same)body+=btn('group','bundle',hasGroups?'Объединить в группу':'Сгруппировать','Сгруппировать · Ctrl+G','primary groupBtn');
+ if(hasGroups)body+=btn('ungroup','splitGroup','Разгруппировать','Разгруппировать · Ctrl+Shift+G','out groupBtn');
+ body+='<p class="hint">Потяните за любой выделенный предмет. Стрелки сдвигают на 1 см, с Shift — на 10 см.</p>';
+ if(!same)body+='<p class="hint">Shift или Ctrl + щелчок меняет состав выделения.'+(hasGroups?' При объединении получится одна общая группа.':'')+'</p>';
+ if(list.some(o=>opening(o)&&o.host&&!picked.has(o.host)))body+='<div class="pad warn">Проём без своей стены при переносе отсоединится. Добавьте стену к выделению, чтобы сохранить связь.</div>';
+ body+=pair(field('setX','Центр X, м',b.cx,-100,100,.01),field('setY','Центр Y, м',b.cy,-100,100,.01));
+ body+=btn('rot','rot','Повернуть на 90°','Повернуть вокруг центра · R','out groupBtn');
+ body+='<div class="line">'+btn('copy','copy','Копия','Копировать · Ctrl+D','out')+btn('del','del','Удалить','Удалить выделенное · Del','red out')+'</div>';
+ const names=new Map();for(let o of list)names.set(o.name,(names.get(o.name)||0)+1);
+ return section(body)+panel('members','Состав',[...names].map(([name,n])=>'<div class="setName">'+esc(name)+(n>1?' × '+n:'')+'</div>').join(''))
+}
+function setOverlay(k){
+ const marquee=drag?.box&&drag.moved,items=marquee?drag.preview:members();
+ let s='';
+ if(items.length){
+  const bounds=boundsOf(items),pad=5/k;
+  for(let o of items)s+=groupAt(o,rect(-o.w/2,-o.d/2,o.w,o.d,'#198b702e','#006650',1.8/k,.025));
+  const box=rect(bounds.x-pad,bounds.y-pad,bounds.w+2*pad,bounds.d+2*pad,'none','#006650',1.4/k,4/k);
+  s+='<g stroke-dasharray="'+5/k+' '+3/k+'">'+box+'</g>'
+ }
+ if(marquee){
+  const {q,end}=drag;
+  s+=rect(Math.min(q.x,end.x),Math.min(q.y,end.y),Math.abs(q.x-end.x),Math.abs(q.y-end.y),'#287a9420','#216c87',1.5/k,0)
+ }
+ return '<g data-edit-overlay="true" pointer-events="none">'+s+'</g>'
+}
+function previewBox(q){
+ drag.end=q;
+ const a=drag.q,x=Math.min(a.x,q.x),y=Math.min(a.y,q.y),x2=Math.max(a.x,q.x),y2=Math.max(a.y,q.y);
+ const hits=objects().filter(o=>{
+  if(!selectable(o)||o.t==='label'&&!labels&&!showAreas&&!showDims)return false;
+  const b=boundsOf([o]);return b.x>=x-.002&&b.y>=y-.002&&b.x2<=x2+.002&&b.y2<=y2+.002
+ });
+ drag.preview=expandMembers([...drag.base,...hits]);$('coords').textContent='Выделено · '+drag.preview.length;draw()
+}
+function checkGroups(q){
+ const sets=new Map();
+ for(const o of q.objects){
+  if(o.groupId===undefined){delete o.groupName;continue}
+  if(o.bound||typeof o.groupId!=='string'||!/^[a-z0-9]{1,28}$/i.test(o.groupId)||typeof o.groupName!=='string'||!o.groupName.trim()||o.groupName.length>80)throw Error('Проверьте название и состав группы');
+  let list=sets.get(o.groupId)||[];list.push(o);sets.set(o.groupId,list)
+ }
+ for(const list of sets.values()){
+  if(list.length===1){delete list[0].groupId;delete list[0].groupName;continue}
+  if(list.some(o=>!!isUp(o)!==!!isUp(list[0])||o.groupName!==list[0].groupName))throw Error('Участники группы должны быть на одном этаже и иметь общее название')
+ }
+}
+
+function refresh(){sync();areaCache=areas();title();historyUI();info();worldDirty=true;draw()}
+function choose(id=''){showItems(get(id)?[get(id)]:[])}
+function changeMode(m){hidePanel();stopStick();$('toast').hidden=true;peek=false;mode=m;tool='select';anchor=null;drag=null;sel='';picked.clear();topUI();info();$('info').scrollTop=0;worldDirty=true;draw()}
+function setTool(t){$('toast').hidden=true;if(mode!=='plan')changeMode('plan');anchor=null;tool=t;topUI();choose();if(tool!='select'&&tool!='pan')board.style.cursor='crosshair'}
+function put(t,x,y){$('toast').hidden=true;if(t=='wall'||t=='measure'){setTool(t=='wall'?'wall':'ruler');anchor={x,y};return}
+ let before=state(),upper=!!level&&!['loft','ladder'].includes(t),stage=objects().find(o=>o.t=='loft'),o={...cat[t],id:uid(),a:0,upper,z:t=='loft'?2.50:t=='terrace'?-.16:t=='shade'?2.55:upper&&stage?stage.z+stage.h:t=='window'?.88:0,x:sn(x),y:sn(y)};
+ if(t=='loft')level=1;if(t=='ladder')level=0;
+ if(t==='note')o.name='Заметка '+(1+objects().filter(e=>e.t==='note').length);
+ objects().push(o);if(opening(o))attach(o,x,y);selectItems([o]);tool='select';topUI();commit(before);$('info').scrollTop=0;
+ if(t=='note'||t=='label'||t=='block'){let el=$('info').querySelector('[data-f="name"]');if(compact.matches)showPanel('info');el.focus();el.select()}
+}
+function dup(){if(multi())return duplicateSet();let o=selected();if(!o||o.bound)return;edit(()=>{let q={...o,id:uid(),x:o.x+.24,y:o.y+.24,host:null};objects().push(q);if(opening(q))attach(q,q.x+.6,q.y);sel=q.id})}
+function del(){if(multi())return deleteSet();let o=selected();if(!o||o.bound)return;edit(()=>{p.objects=objects().filter(e=>e!==o);for(let t of objects().filter(q=>q.host===o.id))t.host=null;sel=''})}
+function changeField(k,value){let o=selected();
+ if(multi()&&['setX','setY'].includes(k)){let b=boundsOf(members());adjustSet(k==='setX'?value-b.cx:0,k==='setY'?value-b.cy:0);return}
+ edit(()=>{if(['front','back','gap'].includes(k))building(k,value);else if(['peak','eave'].includes(k))p[k]=value;
+ else if(o){let js=o.t==='wall'?joints(o):[];
+ if(k==='at'&&get(o.host))value/=100;
+ if(k==='w'&&get(o.host))value=Math.min(get(o.host).w,value);
+ if(o.t==='loft'&&(k==='h'||k==='z')){let delta=value-o[k];for(let q of objects())if(q.upper&&!memo.includes(q.t))q.z+=delta}
+ o[k]=value;if(o.t==='wall')connect(o,js)
+ }})}
+$('info').addEventListener('change',e=>{let el=e.target,k=el.dataset.f,v=el.value;
+ if(el.id==='groupName'){
+  let list=members();if(!wholeGroup(list))return;
+  let name=v.trim()||list[0].groupName;el.value=name;
+  edit(()=>list.forEach(o=>o.groupName=name));return
+ }
+ if(k){if(el.type=='number'){if(!v||!isFinite(+v)){info();return}v=clamp(+v,+el.min,+el.max)}changeField(k,v);return}
+ if(el.id==='showOriginal'){setComparison(el.checked);return}
+ if(el.id==='onlyChanges'){onlyChanges=el.checked;rememberOverlay();draw();return}
+ if(el.id==='transparency')return;
+ let b=el.checked;switch(el.id){case'snap':snap=+v;break;case'grid':grid=b;break;case'labels':labels=b;break;case'ghost':ghost=b;break;case'showAreas':showAreas=b;break;case'showDims':showDims=b;break;case'cut':changeField('cut',b);break;case'screenOpen':changeField('open',b);break}keepView();toggles();draw()})
+$('pname').onchange=e=>edit(()=>p.name=e.target.value.trim()||'Две юрты');
+$('search').oninput=catalog;
+$('catalog').ondragstart=e=>{let a=e.target.closest('[data-type]');if(!a)return;e.dataTransfer.setData('text/plain',a.dataset.type);e.dataTransfer.effectAllowed='copy'};
+board.ondragover=e=>e.preventDefault();board.ondrop=e=>{e.preventDefault();let t=e.dataTransfer.getData('text/plain');if(Object.hasOwn(cat,t)){let q=pointer(e);put(t,q.x,q.y)}};
+function pointer(e){let b=board.getBoundingClientRect();return pt(e.clientX-b.left,e.clientY-b.top)}
+function zoom(f,x=W/2,y=H/2){if(mode!='plan'){zoom3(f);return}let q=pt(x,y);V.k=clamp(V.k*f,5,850);let t=pt(x,y);V.x+=q.x-t.x;V.y+=q.y-t.y;draw()}
+board.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.13:1/1.13,e.offsetX,e.offsetY)};
+function magnet(q,skip){
+ let d=9/V.k,b={x:sn(q.x),y:sn(q.y)};
+ for(let o of lines())if(o.id!=skip){let [a,z]=ends(o);for(let w of [a,z]){let l=dist(q.x-w.x,q.y-w.y);if(l<d){b=w;d=l}}}
+ for(let w of lines())if(w.id!=skip){let v=local(w,q.x,q.y);if(Math.abs(v.x)<=w.w/2&&Math.abs(v.y)<d){b=P(w,v.x);d=Math.abs(v.y)}}
+ for(let [cx,cy,R] of circ()){let v=dist(q.x-cx,q.y);if(Math.abs(v-R)<d&&v>0){b={x:cx+R*(q.x-cx)/v,y:R*q.y/v};d=Math.abs(v-R)}}
+ return b
+}
+function wallPoint(e){let q=e.altKey?pointer(e):magnet(pointer(e));if(e.shiftKey&&anchor){if(Math.abs(q.x-anchor.x)>Math.abs(q.y-anchor.y))q.y=anchor.y;else q.x=anchor.x}return q}
+board.onpointerdown=e=>{
+ if(e.button==2){setTool('select');return}
+ let q=pointer(e),el=e.target.closest('[data-id]'),o=get(el?.dataset.id),h=e.target.closest('[data-handle]')?.dataset.handle;
+ if(e.button==1||space||tool=='pan'){e.preventDefault();drag={pan:true,x:e.clientX,y:e.clientY,v:{...V}}}
+ else if(tool==='camera'){cameraView.walk='';walk.x=q.x;walk.y=q.y;walk.z=level?3.7:1.6;walk.pitch=0;changeMode('walk');return}
+ else if(tool=='wall'||tool=='ruler'){
+  let end=wallPoint(e);if(!anchor){anchor=end;return}
+  if(dist(end.x-anchor.x,end.y-anchor.y)<.06)return;
+  let t=tool=='wall'?'wall':'measure',m={...cat[t],id:uid(),z:level?2.7:0,upper:!!level};segment(m,anchor,end);anchor=null;tool='select';topUI();edit(()=>{objects().push(m);selectItems([m])});return
+ }else if(tool!=='select'&&tool!=='box'){e.preventDefault();put(tool,q.x,q.y);return}
+ else if(!o||tool==='box'){
+  const add=e.ctrlKey||e.shiftKey||e.metaKey;
+  drag={box:true,q,base:add?members().filter(selectable):[],preview:[],cx:e.clientX,cy:e.clientY}
+ }else{
+  const add=(e.ctrlKey||e.metaKey||e.shiftKey)&&!h,old=members(),held=old.includes(o);
+  if(add&&old.length&&(o.bound||old.some(a=>a.bound))){toast('Фасад и задняя стена тамбура меняются отдельно.');return}
+  if(!held)selectItems(add?[...old,o]:[o]);
+  drag={o,orig:copy(o),h,q,start:state(),js:o.t=='wall'?joints(o):[],cx:e.clientX,cy:e.clientY};
+  if(add&&held)drag.subtract=expandMembers([o]);
+  if(multi())drag.pose=saveSetPose(members());
+  info();$('info').scrollTop=0;draw()
+ }
+ board.setPointerCapture(e.pointerId)
+};
+board.oncontextmenu=e=>e.preventDefault();
+board.onpointermove=e=>{
+ let q=pointer(e);$('coords').textContent='X '+fmt(q.x)+'  ·  Y '+fmt(q.y)+' м';
+ if(level){let a=objects().find(o=>o.t==='loft');if(a){let C=headAt(q.x,q.y,a.z+a.h);if(C<99)$('coords').textContent='До ската ≈ '+fmt(C)+' м'}}
+ if(!drag){if(anchor){mouse=wallPoint(e);draw()}return}
+ if(drag.pan){V.x=drag.v.x-(e.clientX-drag.x)/V.k;V.y=drag.v.y-(e.clientY-drag.y)/V.k;draw();return}
+ let {o,orig,h,js}=drag;
+ if(dist(e.clientX-drag.cx,e.clientY-drag.cy)<3&&!drag.moved)return;drag.moved=true;
+ if(drag.box){previewBox(q);return}
+ if(drag.pose){
+  let dx=q.x-drag.q.x,dy=q.y-drag.q.y;
+  if(e.shiftKey){if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0}
+  placeSet(drag.pose,e.altKey?dx:sn(dx),e.altKey?dy:sn(dy),false,e.altKey);
+  let b=boundsOf(drag.pose.list);
+  for(let [key,value] of [['setX',b.cx],['setY',b.cy]]){
+   const el=$('info').querySelector('[data-f="'+key+'"]');if(el)el.value=fix(value,3)
+  }
+  if(drag.pose.areas)liveRead();draw();return
+ }
+ if(o.bound){let v=clamp(sn(Math.abs(q.y)),1.55,2.94);p=JSON.parse(drag.start);building(o.bound,v);liveRead();draw();return}
+ if(h=='rotate'){o.a=Math.round((Math.atan2(q.y-o.y,q.x-o.x)/r+90)/(e.altKey?1:5))*(e.altKey?1:5)}
+ else if(h=='size'){let u=local(o,q.x,q.y);o.w=clamp(sn(Math.abs(u.x)*2-.08),.10,30);o.d=clamp(sn(Math.abs(u.y)*2-.08),.05,20)}
+ else if(h==='0'||h==='1'){let pair=ends(orig);pair[+h]=e.altKey?q:magnet(q,o.id);if(e.shiftKey){let other=pair[1-h],v=pair[h];if(Math.abs(other.x-v.x)>Math.abs(other.y-v.y))v.y=other.y;else v.x=other.x}segment(o,...pair)}
+ else{let dx=q.x-drag.q.x,dy=q.y-drag.q.y;if(e.shiftKey){if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0}
+ else if(!e.altKey&&o.t==='wall'&&ends(orig).some(pt=>lines().some(w=>{if(w===o)return false;let v=local(w,pt.x,pt.y);return Math.abs(v.y)<.045&&Math.abs(v.x)<w.w/2-.045}))){
+ if(Math.abs(Math.cos(orig.a*r))<.002)dy=0;else if(Math.abs(Math.sin(orig.a*r))<.002)dx=0
+ }
+ o.x=fix(orig.x+(e.altKey?dx:sn(dx)),3);o.y=fix(orig.y+(e.altKey?dy:sn(dy)),3);if(opening(o))attach(o,o.x,o.y)}
+ if(!e.altKey&&o.t=='wall'){
+ if(!h||h==='0'||h==='1'){let source=ends(orig),ps=ends(o);
+ for(let i=0;i<2;i++){
+  if(h&&i!=Number(h))continue;
+  for(let [cx,cy,R] of circ()){
+   let a=source[i],b=ps[i];if(Math.abs(dist(a.x-cx,a.y)-R)>.043)continue;
+   if(Math.abs(Math.cos(orig.a*r))<.002&&Math.abs(b.x-cx)<R)b.y=Math.sign(a.y)*Math.sqrt(R*R-(b.x-cx)**2);
+   else if(Math.abs(Math.sin(orig.a*r))<.002&&Math.abs(b.y)<R)b.x=cx+Math.sign(a.x-cx)*Math.sqrt(R*R-b.y**2)
+  }
+ }segment(o,...ps)}
+ connect(o,js)
+ }sync();if(['wall','label','screen'].includes(o.t))liveRead();draw()
+};
+board.onpointerup=()=>{
+ const d=drag;if(!d)return;drag=null;
+ if(d.box){
+  if(tool==='box'){tool='select';topUI()}
+  showItems(d.moved?d.preview:d.base);return
+ }
+ if(d.subtract&&!d.moved){showItems(members().filter(o=>!d.subtract.includes(o)));return}
+ if(d.start)commit(d.start)
+};
+board.onpointercancel=()=>{if(drag?.start){p=JSON.parse(drag.start);drag=null;refresh()}else{drag=null;draw()}};
+function cancel(){if(drag?.start){p=JSON.parse(drag.start);drag=null;refresh()}drag=null;setTool('select')}
+
+
+let modelInterior=false,roof=false,slice=true,worldDirty=true,orbit={x:5.48,y:-1,z:.58,yaw:-80,el:51,range:21.3},walk={x:.42,y:-3.35,z:1.58,yaw:78,pitch:1,fov:81},keys={},gl=null,shader,buf,verts=[],N=0,scene3=[],fallback=false;
+function spots(){return {home:['Кухня-гостиная',.42,-3.35,78,1.58],stair:['У лестницы',3.27,-2.36,103,1.55],bed:['Вход в спальню',-3.73,.19,23,1.58],teen:['Подростковая',3.08,.94,153,1.54],hall:['Прихожая',7.4,-2.34,98,1.56],patio:['С террасы',7.43,-6.56,90,1.62],guest:['Гостевая',p.gap+4.98,0,0,1.6],loft:['На антресоли',1.60,1.37,-105,3.57]}}
+function go(id){cameraView[mode]=id;updateNavigation();let [_,x,y,yaw,z]=spots()[id];if(mode=='walk')Object.assign(walk,{x,y,yaw,z,pitch:id==='loft'?-13:0,fov:81});else{if(id==='loft'){slice=false;roof=false;worldDirty=true;topUI()} Object.assign(orbit,{x,y,yaw:id==='loft'?107:-85,el:53,z:id=='loft'?2.4:.6,range:id=='patio'?15:id=='loft'?5.7:10})}render3()}
+function zoom3(f){if(mode=='walk')walk.fov=clamp(walk.fov/f,43,105);else orbit.range=clamp(orbit.range/f,2.4,68);render3()}
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),add3=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,n)=>a.map(v=>v*n),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),forward=(a,b=0)=>[Math.cos(a*r)*Math.cos(b*r),Math.sin(a*r)*Math.cos(b*r),Math.sin(b*r)];
+const colors={};function rgb(c){if(!colors[c])colors[c]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);return colors[c]}
+function face(v,c,light=1){
+ let n=unit(cross(sub(v[1],v[0]),sub(v[2],v[0]))),t=(.82+.14*Math.abs(n[2])+.055*Math.abs(n[0])+.055*dot(n,[.6,-.6,.6]))*light;
+ let col=mul(rgb(c),t);
+ if(modelInterior&&mode==='cube'&&roof){
+ let high=q=>q[2]-headAt(q[0],q[1],0);
+ if(v.some(q=>high(q)>.001)){
+ let res=[],a=v.at(-1),d=high(a);
+ for(let b of v){let e=high(b);if((d>0)!=(e>0))res.push(add3(a,mul(sub(b,a),d/(d-e))));if(e<=0)res.push(b);a=b;d=e}
+ if(res.length<3)return;v=res
+ }
+ }if(fallback){scene3.push([v,col]);return}
+ for(let i=2;i<v.length;i++)for(let q of [v[0],v[i-1],v[i]])verts.push(...q,...col)
+}
+function solid(v,h,c,cap=true){
+ let t=v.map(q=>[q[0],q[1],q[2]+h]);if(cap){face(t,c,1.04);face(v,c,.77)}
+ v.forEach((q,i)=>{let j=(i+1)%v.length;face([q,v[j],t[j],t[i]],c)})
+}
+const at3=(o,x,y,z)=>{let q=P(o,x,y);return [q.x,q.y,z+(o.z||0)]},ROOT={x:0,y:0,a:0,z:0};
+function box(o,x,y,z,w,d,h,c){if(w<=0||d<=0||h<=0)return;solid([[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>at3(o,x+i*w/2,y+j*d/2,z)),h,c)}
+function cyl(o,x,y,z,w,d,h,c,n=18){solid(Array.from({length:n},(_,i)=>at3(o,x+w*.5*Math.cos(i*2*PI/n),y+d*.5*Math.sin(i*2*PI/n),z)),h,c)}
+function rod(A,B,diam,c,n=6){let ax=unit(sub(B,A)),u=unit(cross(ax,Math.abs(ax[2])>.94?[1,0,0]:[0,0,1])),v=cross(ax,u),q=t=>mul(add3(mul(u,Math.cos(t*2*PI/n)),mul(v,Math.sin(t*2*PI/n))),diam/2);
+ for(let i=0;i<n;i++){let a=q(i),b=q(i+1);face([add3(A,a),add3(B,a),add3(B,b),add3(A,b)],c)}}
+function world(){
+ verts=[];scene3=[];modelInterior=false;let cut=mode=='cube'&&slice&&!roof,closed=mode=='walk'||roof;
+ const wood='#c18d59',pale='#f1d9b8',linen='#f9f3dc',dark='#334942',glass='#b5dfe0',X=p.gap+7.5;
+ const wallPieces=(w,holes)=>{
+ let h=cut?Math.min(.70,w.h):w.h,lo=-w.w/2;
+ function bit(a,b,z,H,c){if(b-a>.0002&&H>z)box(w,(a+b)/2,0,z,b-a,w.d,H-z,c)}
+ for(let [a,b,o] of holes.sort((a,b)=>a[0]-b[0])){
+  a=clamp(a,-w.w/2,w.w/2);b=clamp(b,-w.w/2,w.w/2);if(b<=a)continue;
+  bit(lo,a,0,h,w.c);bit(a,b,0,Math.min(h,o.z),w.c);bit(a,b,o.z+o.h,h,w.c);
+  if(o.t=='window'){if(!cut)box(w,(a+b)/2,0,o.z,b-a,.024,o.h,glass);box(w,(a+b)/2,0,Math.min(h,o.z),b-a,w.d+.032,.045,wood)}
+  if(!cut&&o.z+o.h<=w.h+.25)box(w,(a+b)/2,0,o.z+o.h-.05,b-a,w.d+.03,.05,wood);
+  lo=Math.max(b,lo)
+ }bit(lo,w.w/2,0,h,w.c)
+ };
+ for(let [x,y,R,id] of circ()){
+ let h=p.eave+(p.peak-p.eave)*R/4.5,base=p.eave,cap=.7*R/4.5,center={x,y:0,z:0,a:0},at=(theta,rad,z)=>[x+rad*Math.cos(theta*r),rad*Math.sin(theta*r),z];
+ cyl(center,0,0,-.17,R*2,R*2,.17,'#e6caaa',100);
+ for(let j=-R+.17;j<R;j+=.19){let d=Math.sqrt(R*R-j*j);box(center,0,j,.0002,d*2,.007,.001,'#cfb596')}
+ let holes=objects().filter(o=>o.host===id);
+ for(let i=0;i<120;i++){
+  let a=i*3,an=a+1.5,b=a+3,w=R*3*r,Q=at(an,R,0),wall={x:Q[0],y:Q[1],a:an+90,z:0,w:w+.001,d:.075,h:base,c:'#efe2cc'};
+  let hs=[];for(let o of holes){let off=(((o.at-an)%360+540)%360-180)*r*R;if(Math.abs(off)<(o.w+w)/2)hs.push([off-o.w/2,off+o.w/2,o])}
+  wallPieces(wall,hs);
+  if(!cut&&i%4===0&&!hs.length)box(wall,0,.048,0,.045,.045,base,wood);
+  if(!cut&&!hs.length&&i%2===0)for(let k=0;k<4;k++){
+   let c1=base*k/4,c2=base*(k+1)/4;
+   if(holes.some(o=>Math.abs(((o.at-an-1.5)%360+540)%360-180)*r*R<o.w/2+R*3*r))continue;
+   for(let j of [0,6])rod(at(a+j,R-.066,c1),at(a+6-j,R-.066,c2),.027,'#d7ad75',4)
+  }
+  if(closed){
+    face([at(a,R,base),at(b,R,base),at(b,cap,h),at(a,cap,h)],i%2?'#f0e2c9':'#f1e4ce');
+    if(i%3==0)rod(at(a,R,base-.055),at(a,cap,h-.055),.067,wood);
+    rod(at(a,cap,h),at(b,cap,h),.085,wood,4)
+  }
+ }
+ if(closed)cyl(center,0,0,h,2*cap,2*cap,.035,glass,40)
+ }
+ let left1=Math.sqrt(20.25-p.front**2),right1=X-Math.sqrt(9-p.front**2),left2=Math.sqrt(20.25-p.back**2),right2=X-Math.sqrt(9-p.back**2);
+ solid([[left1,-p.front,-.18],[right1,-p.front,-.18],[right2,p.back,-.18],[left2,p.back,-.18]],.174,'#e9dfc9');
+ if(closed){
+ let l=Math.sqrt(20.25-p.front**2),u=X-Math.sqrt(9-p.front**2),j=Math.sqrt(20.25-p.back**2),k=X-Math.sqrt(9-p.back**2);
+ solid([[l,-p.front,2.5],[u,-p.front,2.5],[k,p.back,2.5],[j,p.back,2.5]],.085,'#87988a')
+ }
+ modelInterior=true;for(let o of lines())wallPieces({...o,c:o.c==INK?pale:o.c},objects().filter(q=>q.host===o.id).map(q=>[(q.at-.5)*o.w-q.w/2,(q.at-.5)*o.w+q.w/2,q]));
+ for(let o of objects()){
+ let {t,x,y,z,w,d,h,a,c}=o,u=w/2,v=d/2;
+ modelInterior=!['terrace','steps','shade'].includes(t);
+ if(memo.includes(t)||t=='wall')continue;
+ let b=(...q)=>box(o,...q),cy=(...q)=>cyl(o,...q),pos=(...q)=>at3(o,...q);
+ if(opening(o)){
+ if(cut)continue;
+ for(let i of [-1,1])b(i*u,0,0,.052,.11,h,wood);
+ if(t=='door'){let j=o.rev?1:-1,k=o.flip?-1:1,leaf={...o,...P(o,j*u,k*w/2),a:o.a+90};box(leaf,0,0,0,w,.045,h-.025,o.c);box(leaf,k*w*.37,0,1,.12,.13,.035,dark)}
+ else if(t=='slide')b(w*.51,.085,0,w,.04,h,wood);
+ else if(t=='window'&&!o.host)b(0,0,0,w,.045,h,glass);
+ continue}
+ if(t=='screen'){if(!cut){b(0,0,h,w,.055,.04,wood);let len=o.open?Math.min(.19,w):w;for(let i=0;i<len;i+=.046)b(u-i-.023,.036*(i%.092>.045?1:-1),.012,.051,.07,h,'#daa990')}continue}
+ if(t=='terrace'){b(0,0,-.015,w,d,h,c);for(let i=-v;i<v;i+=.155)b(0,i,h-.014,w,.009,.002,'#b79568');continue}
+ if(t=='steps'){for(let i=0;i<4;i++)b(0,-v+(i+.5)*d/4,-h,w,d*.245,(i+1)*h/4,c);continue}
+ if(t=='shade'){if(closed){b(0,0,0,w,d,h,c);for(let j of [-1,1])for(let i of [-1,1])b(i*(u-.09),j*(v-.09),-z,.12,.12,z,wood)}continue}
+ if(t=='loft'){
+  if(cut&&!level)continue;
+  let ps=[[-u,-v],...(o.cut?[[.2*w,-v],[u,-v+.18*d]]:[[u,-v]]),[u,v],[-u,v]];
+  solid(ps.map(q=>pos(...q,0)),h,c);
+  let rail=(x1,y1,x2,y2)=>{let n=Math.ceil(dist(x1-x2,y1-y2)/.14);rod(pos(x1,y1,h+.9),pos(x2,y2,h+.9),.056,wood);for(let i=0;i<=n;i++)b(x1+(x2-x1)*i/n,y1+(y2-y1)*i/n,h,.033,.033,.91,wood)};
+  rail(-u,-v,o.cut?.2*w:u,-v);rail(-u,-v,-u,v);rail(-u,v,u,v);rail(u,v,u,o.cut?-v+.18*d:-v);continue
+ }
+ if(o.upper&&cut&&!level)continue;
+ if(t==='ladder'){
+  for(let i of [-1,1]){
+   b(i*(u-.024),-v+.036,0,.049,.072,h,c);
+   for(let q of [.14,.58,.94])b(i*(u-.024),0,h*q,.035,d,.036,dark);
+   for(let y1 of [-v+.03,v+.09])rod(pos(i*(u-.025),y1,h-.04),pos(i*(u-.025),y1,h+.62),.035,dark);
+   rod(pos(i*(u-.025),-v+.03,h+.62),pos(i*(u-.025),v+.09,h+.62),.038,dark)}
+  let n=Math.max(2,Math.round(h/.27));for(let i=1;i<=n;i++)rod(pos(-u+.02,-v+.035,h*(i-.35)/n),pos(u-.02,-v+.035,h*(i-.35)/n),.04,c,10);
+  continue}
+ if(t=='rug'){b(0,0,.004,w,d,h,c);continue}
+ if(!o.z&&!['plant','ladder','tv'].includes(t))b(0,0,.005,w+.035,d+.035,.004,'#d1b797');
+ if(t=='bed'){b(0,0,.03,w*.95,d*.97,h*.54,wood);b(0,0,h*.54,w,d,h*.42,linen);b(0,-v+.04,0,w,.08,h*1.76,wood);b(0,d*.16,h*.79,w+.01,d*.67,h*.2,c);b(0,d*.35,h*.96,w+.01,d*.21,.04,linen);
+ let n=w>1.3?2:1;for(let i=0;i<n;i++)b(-u+(i+.5)*w/n,-d*.327,h*.93,w*.84/n,d*.2,h*.2,'#fffbea');continue}
+ if(['sofa','arm','chair','bench','desk','table','round'].includes(t)){
+ let seat=['sofa','arm','chair'].includes(t),sh=seat?h*.54:h,th=seat?sh*.36:sh*.085;
+ if(t=='round'){cy(0,0,sh-th,w,d,th,c);cy(0,0,0,.16,.16,sh-th,dark);cy(0,0,0,w*.5,d*.5,.04,dark)}else{
+ for(let i of [-1,1])for(let j of [-1,1])b(i*w*.39,j*d*.39,0,.051,.051,sh-th,wood);b(0,0,sh-th,w,d,th,c);
+ if(seat){b(0,-v+d*.095,sh,w,d*.19,h-sh,c);if(t!='chair')for(let i of [-1,1])b(i*(u-.06),0,sh,.12,d,.245*h,c)}
+ }continue}
+ if(t=='plant'){cy(0,0,0,w*.57,d*.57,h*.51,wood);for(let i=0;i<8;i++)cy(.27*w*Math.cos(i),.27*d*Math.sin(i),h*.44,.5*w,.5*d,(.23+.28*Math.sin(6*i)**2)*h,i%2?c:'#63805b');continue}
+ if(t=='shelf'){let hh=.031;for(let i=0;i<4;i++)b((w-.035)*(i/3-.5),0,0,.035,d,h,c);
+ for(let j=0;j<=4;j++){b(0,0,(h-hh)*j/4,w,d,hh,c);
+ if(j<4)for(let i=0;i<4;i++)b(-w*.39+j%3*w/3+i*.052,0,h*j/4+hh,.049,d*.7,Math.min(.24,h/6)*(.9+.15*Math.sin(j+i)),[dark,linen,'#bb7254',SAGE][i])}continue}
+ if(t=='tank'||t=='wc'){cy(0,0,0,w,d,t=='wc'?h*.54:h,c);if(t=='wc')b(0,-v+.09,0,w,.18,h,c);continue}
+ if(t=='bath'){b(0,0,0,w,d,.10,linen);for(let i of [-1,1])for(let j of [-1,1])b(i*(u-.018),j*(v-.018),0,.025,.025,h,dark);b(0,-v,h,w,.025,.03,dark);continue}
+ b(0,0,0,w,d,h,c);
+ if(['sink','kitchen','hob','basin'].includes(t)){b(0,0,h,w+.006,d+.025,.046,linen);if(t=='hob'){b(0,0,h+.047,w*.87,d*.86,.015,dark);for(let i of [-1,1])for(let j of [-1,1])cy(w*.21*i,d*.2*j,h+.063,w*.26,w*.26,.005,'#7f8980')}
+ if(t=='sink'||t=='basin'){b(0,0,h+.047,w*.8,d*.65,.014,'#94b6b1');b(0,-d*.39,h,.04,.04,.32,dark);b(0,-d*.22,h+.3,.04,.21,.03,dark)}}
+ if(t=='oven')for(let i of [.45,.69]){b(0,v,h*i,w*.93,.04,h*.205,'#353733');b(0,v+.036,h*(i+.068),w*.73,.03,.03,'#a4aaa2')}
+ if(t=='ward'||t=='fridge'||t=='cab'){for(let i of [-1,1]){b(i*w*.25,v,.03,w*.49,.02,h-.04,c);b(i*.052,v+.023,h*.38,.02,.025,h*.24,dark)}}
+ if(t=='stove'){b(0,d*.505,h*.48,w*.81,.05,h*.6,'#3b403a');b(0,d*.53,h*.42,w*.59,.05,h*.29,'#dd9154');if(closed)cy(0,0,h,.14,.14,Math.max(.25,p.eave-h+.45),dark)}
+ }
+ worldDirty=false;
+ if(gl){gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);N=verts.length/6}
+}
+function startGL(){
+ gl=glc.getContext('webgl',{antialias:true,alpha:false});if(!gl){fallback=true;return}
+ function build(t,src){let s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+ shader=gl.createProgram();gl.attachShader(shader,build(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 c;uniform vec3 eye,right,up,dir;uniform vec2 foc;varying vec3 color;varying vec3 pos;void main(){vec3 v=p-eye;float d=dot(v,dir);gl_Position=vec4(dot(v,right)*foc.x,dot(v,up)*foc.y,d*1.0004-0.045,d);color=c;pos=p;}'));
+ gl.attachShader(shader,build(gl.FRAGMENT_SHADER,'precision highp float;varying vec3 color;varying vec3 pos;void main(){float grain=fract(sin(dot(floor(pos.xy*270.0+pos.z*470.0),vec2(12.99,78.233)))*43758.54);gl_FragColor=vec4(color*(0.988+0.023*grain),1.0);}'));
+ gl.linkProgram(shader);gl.useProgram(shader);buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(let [n,i] of [['p',0],['c',12]]){let k=gl.getAttribLocation(shader,n);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,24,i)}
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)
+}
+function render3(density){
+ if(mode=='plan'||!W||!H)return;
+ if(!gl&&!fallback)startGL();
+ let dpi=density||Math.min(2,devicePixelRatio||1);if(glc.width!==Math.round(W*dpi)||glc.height!==Math.round(H*dpi)){glc.width=Math.round(W*dpi);glc.height=Math.round(H*dpi)}
+ if(worldDirty)world();
+ let fp=mode=='walk',d=fp?forward(walk.yaw,walk.pitch):forward(orbit.yaw,-orbit.el),side=unit([-d[1],d[0],0]),up=cross(d,side),eye=fp?[walk.x,walk.y,walk.z]:sub([orbit.x,orbit.y,orbit.z],mul(d,orbit.range)),fx=fp?Math.min(1/Math.tan(walk.fov*r/2),1.45*H/W*76/walk.fov):Math.min(1.76,2.38*H/W),fy=fx*W/H;
+ $('coords').textContent=fp?'Взгляд '+fmt(walk.z)+' м':'Поворот '+Math.round(orbit.yaw%360)+'°';
+ if(gl){
+ gl.viewport(0,0,glc.width,glc.height);gl.clearColor(...(fp?[.8,.89,.92]:[.91,.934,.91]),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ for(let [k,v] of Object.entries({eye,right:side,up,dir:d}))gl.uniform3fv(gl.getUniformLocation(shader,k),v);
+ gl.uniform2f(gl.getUniformLocation(shader,'foc'),fx,fy);gl.drawArrays(gl.TRIANGLES,0,N)
+ }else{
+ let g=glc.getContext('2d');g.setTransform(dpi,0,0,dpi,0,0);g.fillStyle='#e7eee9';g.fillRect(0,0,W,H);let jobs=[];
+ for(let [pts,col] of scene3){
+ let v=pts.map(q=>{let a=sub(q,eye);return [dot(a,side),dot(a,up),dot(a,d)]});
+ let poly=[],A=v.at(-1);for(let B of v){if((B[2]>.04)!=(A[2]>.04))poly.push(add3(A,mul(sub(B,A),(.04-A[2])/(B[2]-A[2]))));if(B[2]>.04)poly.push(B);A=B}if(poly.length<3)continue;
+ jobs.push([poly.reduce((s,t)=>s+t[2],0)/poly.length,poly.map(([x,y,z])=>[(1+x*fx/z)*W/2,(1-y*fy/z)*H/2]),col])}
+ for(let [,pts,c] of jobs.sort((a,b)=>b[0]-a[0])){g.beginPath();for(let pt of pts)g.lineTo(...pt);g.closePath();g.fillStyle='rgb('+c.map(Math.round)+')';g.fill()}
+ }
+}
+let orbitDrag;
+glc.oncontextmenu=e=>e.preventDefault();glc.onpointerdown=e=>{glc.setPointerCapture(e.pointerId);orbitDrag=[e.clientX,e.clientY,e.button];glc.focus()};
+glc.onpointerup=glc.onpointercancel=()=>orbitDrag=null;glc.onpointermove=e=>{if(!orbitDrag)return;let dx=e.clientX-orbitDrag[0],dy=e.clientY-orbitDrag[1];
+ if(mode=='walk'){walk.yaw+=dx*.25;walk.pitch=clamp(walk.pitch-dy*.22,-86,86)}
+ else if(orbitDrag[2]||e.shiftKey){let a=orbit.yaw*r;orbit.x+=(Math.sin(a)*dx+Math.cos(a)*dy)*orbit.range/W;orbit.y+=(-Math.cos(a)*dx+Math.sin(a)*dy)*orbit.range/W}
+ else{orbit.yaw-=dx*.32;orbit.el=clamp(orbit.el+dy*.28,5,89)}
+ orbitDrag[0]=e.clientX;orbitDrag[1]=e.clientY;render3()};
+glc.onwheel=e=>{e.preventDefault();zoom3(e.deltaY<0?1.12:1/1.12)};
+function tick(t){let step=Math.min(.06,(t-(tick.last||t))/1000);tick.last=t;
+ if(mode==='walk'&&Object.values(keys).some(Boolean)){let speed=(keys.ShiftLeft?3.5:1.65)*step,side=+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),ahead=+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0),az=walk.yaw*r;walk.x+=speed*(Math.cos(az)*ahead-Math.sin(az)*side);walk.y+=speed*(Math.sin(az)*ahead+Math.cos(az)*side);walk.z=clamp(walk.z+speed*((keys.KeyE||0)-(keys.KeyQ||0)),.15,7);render3()}
+ requestAnimationFrame(tick)}
+
+
+let baseline;
+function differences(){
+ const old=new Map(baseline.objects.map(o=>[o.id,o])),res=[];
+ const map={name:'Название',text:'Заметка',comment:'Комментарий',w:'Ширина',d:'Глубина',h:'Высота',z:'От пола',a:'Угол',c:'Цвет',flip:'Открывание',rev:'Петли',open:'Штора',cut:'Скос',upper:'Этаж'},config={gap:'Расстояние между юртами',front:'От оси до фасада',back:'От оси до задней стены',eave:'Высота круглой стены',peak:'Высота купола'};
+ const changed=(a,b)=>typeof a==='number'&&typeof b==='number'?Math.abs(a-b)>.001:a!==b;
+ const val=(v,k)=>typeof v==='number'?fmt(v)+(k==='a'?'°':' м'):typeof v==='boolean'?(v?'да':'нет'):v||'—';
+ for(let [k,name] of Object.entries(config))if(changed(baseline[k],p[k]))res.push({name,details:[val(baseline[k])+' → '+val(p[k])]});
+ for(let o of objects()){
+ let a=old.get(o.id),details=[],location='X '+fmt(o.x)+' · Y '+fmt(o.y)+' м';
+ if(!a){details.push('Добавлено · '+location);if(o.t==='measure'||o.t==='wall')details.push('Длина '+fmt(o.w)+' м');if(o.text)details.push(o.text);if(o.comment)details.push(o.comment)}
+ else{
+  old.delete(o.id);
+  if(changed(o.x,a.x)||changed(o.y,a.y))details.push('Перенос на '+fmt(dist(o.x-a.x,o.y-a.y))+' м → '+location);
+  for(let [k,n] of Object.entries(map))if(changed(a[k],o[k])&&(a[k]||o[k]||a[k]===0||o[k]===0))details.push((k=='w'&&isLine(o)?'Длина':n)+' · '+val(a[k],k)+' → '+val(o[k],k))
+ }
+ if(o.groupId)details.push('Группа «'+o.groupName+'»');
+ if(details.length)res.push({name:o.name,id:o.id,details})
+ }
+ for(let o of old.values())res.push({name:o.name,details:['Удалено']});
+ return res
+}
+function changes(){
+ const list=differences();
+ $('help').innerHTML='<div class="line"><h2>Мои правки · '+list.length+'</h2>'+btn('close','close','','Закрыть')+'</div><p class="hint">'+(list.length?'Сравнение с исходной планировкой. Нажмите на объект, чтобы найти его на плане. Список включён в сохраняемый JSON.':'Пока всё совпадает с исходной планировкой.')+'</p><div class="changes">'+list.map(o=>'<button class="change" '+(o.id?'data-ac="choose-'+o.id+'"':'disabled')+'><b>'+esc(o.name)+'</b><small>'+esc(o.details.join('\n'))+'</small></button>').join('')+'</div>';
+ $('help').showModal()
+}
+function reportAreas(){
+ areaCache=areas();
+ return {unit:'м',method:'Оценка по контурам, габариты по осям X и Y. Двери и штора закрыты.',yurts:circ().map(([x,y,R,id])=>({name:id==='A'?'Жилая':'Гостевая',diameter:R*2,area_m2:fix(PI*R*R)})),rooms:rooms.map(g=>({name:g.name,area_m2:fix(g.area),span_x_m:fix(g.w),span_y_m:fix(g.d)})),walls:lines().map(o=>({name:o.name,id:o.id,length_m:fix(o.w,3)}))}
+}
+
+function download(blob,name){let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
+const clean=()=>p.name.replace(/[\\/:*?"<>|]/g,'-').trim().slice(0,60)||'Проект';
+function validate(s){
+ let q=JSON.parse(s);if(!q||q.format!='yurt-plan'||q.version!==1||!Array.isArray(q.objects)||q.objects.length>2000||typeof q.name!='string')throw Error('Нужен файл проекта «Две юрты» .json');
+ const within=(v,l,h)=>Number.isFinite(v)&&v>=l&&v<=h;
+ if(!within(q.front,1,2.99)||!within(q.back,1,2.99)||!within(q.gap,2,15)||!within(q.peak,2,9)||!within(q.eave,1,6))throw Error('Проверьте параметры тамбура или высоты');
+ let ids=new Set;
+ for(let o of q.objects){
+ if(!o||!(/^[a-z0-9]{1,28}$/i.test(o.id))||typeof o.id!=='string'||ids.has(o.id)||!(Object.hasOwn(cat,o.t)||['shade','steps','terrace'].includes(o.t))||typeof o.t!='string'||typeof o.name!='string'||o.name.length>800||o.host&&typeof o.host!='string'||o.bound&&typeof o.bound!='string'||o.c&&typeof o.c!='string'||!/^#[0-9a-f]{6}$/i.test(o.c)||!['x','y','w','d','z','h','a'].every(k=>within(o[k],-1e4,1e4))||!within(o.w,.001,80)||!within(o.d,.001,50)||!within(o.h,0,10)||o.host&&!Number.isFinite(o.at)||o.bound&&!['front','back'].includes(o.bound))throw Error('В файле есть некорректный объект');
+ ids.add(o.id)}
+ checkGroups(q);delete q.changes;delete q.measurements;delete q.plannerVersion;return q
+}
+async function save(as=false){
+ let original=state(),data=JSON.stringify({...p,plannerVersion,changes:differences(),measurements:reportAreas()},null,2),name=clean()+'.json',h=as?null:handle;
+ try{
+ if(!h&&window.showSaveFilePicker&&!(compact.matches&&navigator.maxTouchPoints))h=await showSaveFilePicker({suggestedName:name,types:[{description:'Проект юрт',accept:{'application/json':['.json']}}]});
+ if(h){let writer=await h.createWritable();await writer.write(data);await writer.close();handle=h;fileTitle=h.name;dirty=state()!==original;toast('Сохранено в '+h.name)}
+ else{download(new Blob([data],{type:'application/json'}),name);toast('Файл передан браузеру · '+name,4500);fileTitle='Копия в загрузках';dirty=false}title()
+ }catch(err){if(err.name!='AbortError'){toast('Запись недоступна. Скачана отдельная копия JSON.',5000);download(new Blob([data],{type:'application/json'}),name)}}
+}
+function switchFile(q,h,name){if(dirty&&!confirm('Заменить текущий черновик? Несохранённые изменения можно отменить через Ctrl+Z.'))return;
+ historyBack.push(documentHistory());future=[];p=q;handle=h;fileTitle=name;sel='';level=0;startComparison();mark();dirty=false;changeMode('plan');refresh();fit()}
+async function readFile(file,h=null){try{if(file.size>5e6)throw Error('Файл больше 5 МБ');let q=validate(await file.text());switchFile(q,h,file.name)}catch(e){toast('Не удалось открыть. '+e.message,6000)}}
+async function openFile(){try{if(window.showOpenFilePicker&&!(compact.matches&&navigator.maxTouchPoints)){let [h]=await showOpenFilePicker({types:[{description:'Проект',accept:{'application/json':['.json']}}]});await readFile(await h.getFile(),h)}else $('file').click()}catch(e){if(e.name!='AbortError')$('file').click()}}
+$('file').onchange=e=>{if(e.target.files[0])readFile(e.target.files[0]);e.target.value=''};
+let shotBusy=false;
+function shotPNG(canvas){
+ return new Promise((ok,fail)=>canvas.toBlob(blob=>blob?.size?ok(blob):fail(Error('PNG')),'image/png'))
+}
+async function planShot(width,height){
+ // Keep the viewport, plan annotations and scale, omitting edit handles.
+ const copy=board.cloneNode(true);
+ copy.querySelectorAll('[data-edit-overlay]').forEach(n=>n.remove());
+ const text='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+W+' '+H+'" font-family="Segoe UI,Arial"><rect width="100%" height="100%" fill="#f4f4ef"/>'+copy.innerHTML+'</svg>';
+ const url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml;charset=utf-8'}));
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  const c=document.createElement('canvas');c.width=width;c.height=height;
+  c.getContext('2d').drawImage(img,0,0,width,height);
+  return await shotPNG(c)
+ }finally{URL.revokeObjectURL(url)}
+}
+function currentShot(){
+ if(!W||!H||gl?.isContextLost()&&mode!=='plan')throw Error('viewport');
+ let limit=3840;
+ if(mode!=='plan'&&gl){
+  const max=gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+  limit=Math.min(limit,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),max[0],max[1])
+ }
+ const dpi=Math.min(limit/Math.max(W,H),Math.sqrt(10500000/(W*H)));
+ let w=Math.max(1,Math.round(W*dpi)),h=Math.max(1,Math.round(H*dpi));
+ if(mode==='plan')return {w,h,png:planShot(w,h)};
+ // Capture synchronously after painting. WebGL may discard the frame on the next tick.
+ try{
+  render3(dpi);
+  if(gl&&(gl.drawingBufferWidth!==w||gl.drawingBufferHeight!==h)){
+   render3();w=glc.width;h=glc.height;
+   if(gl.drawingBufferWidth!==w||gl.drawingBufferHeight!==h)throw Error('size')
+  }
+  return {w,h,png:shotPNG(glc)}
+ }finally{render3()}
+}
+async function screenshot(){
+ if(shotBusy)return;
+ shotBusy=true;
+ try{
+  const dt=new Date(),pad=v=>String(v).padStart(2,'0');
+  const stamp=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate())+'_'+[dt.getHours(),dt.getMinutes(),dt.getSeconds()].map(pad).join('-');
+  const view=mode==='walk'?'Внутри':mode==='cube'?'3D':level?'Антресоль':'План';
+  const name=clean()+'-'+view+'-'+stamp+'.png';
+  const frame=currentShot(),size=frame.w+' × '+frame.h;
+  const result=frame.png.catch(()=>null);
+  let file=null;
+  if(window.showSaveFilePicker){
+   try{
+    file=await window.showSaveFilePicker({suggestedName:name,types:[{description:'Скриншот PNG',accept:{'image/png':['.png']}}],excludeAcceptAllOption:true})
+   }catch(e){if(e.name==='AbortError')return}
+  }
+  const blob=await result;
+  if(!blob)throw Error('PNG');
+  if(file){
+   let writer;
+   try{
+    writer=await file.createWritable();await writer.write(blob);await writer.close();
+    toast('Скриншот сохранён · '+size+' пикс. · '+file.name,4400);return
+   }catch(err){
+    if(writer)try{await writer.abort()}catch{}
+    if(err.name==='AbortError')return
+   }
+  }
+  download(blob,name);toast('Скриншот отправлен в загрузки · '+size+' пикс.',4500)
+ }catch(e){toast('Не удалось создать скриншот. Попробуйте ещё раз или обновите страницу после сохранения проекта.',5800)}
+ finally{shotBusy=false}
+}
+
+async function exportPNG(){
+ if(mode!='plan')changeMode('plan');
+ let cache=[W,H,{...V},grid,sel,fullScale];W=2600;H=1650;grid=false;sel='';fit('all',false);
+ let text='<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1650" font-family="Segoe UI,Arial"><rect width="100%" height="100%" fill="#f8f8f3"/>'+board.innerHTML+tx(1300,52,p.name+'   /   '+(level?'Антресоль':'Первый этаж'),32,INK,650)+'</svg>';
+ [W,H,V,grid,sel,fullScale]=cache;draw();
+ let i=new Image(),url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml;charset=utf-8'}));i.onload=()=>{let canvas=document.createElement('canvas');canvas.width=2600;canvas.height=1650;canvas.getContext('2d').drawImage(i,0,0);URL.revokeObjectURL(url);canvas.toBlob(b=>download(b,clean()+(level?'-антресоль':'-план')+'.png'))};i.onerror=()=>toast('Не удалось подготовить изображение');i.src=url
+}
+function help(){
+ if(compact.matches){
+ $('help').innerHTML='<div class="line"><h2>Планировщик на телефоне</h2>'+btn('close','close','','Закрыть')+'</div><h3>План</h3><p>Двигайте план одним пальцем, масштабируйте двумя. Кнопки вверху приближают отдельные помещения. Для возврата нажмите «Весь план».</p><h3>Редактирование</h3><p>Коснитесь предмета. Затем перетащите его или откройте «Свойства». Касание пустого места снимает выделение. Для добавления мебели выберите её в каталоге и коснитесь плана. Стены и замеры задаются двумя точками.</p><h3>Прогулка</h3><p>В режиме 3D вращайте модель пальцем. В разделе «Вид» можно снять крышу. В режиме «Внутри» двигайтесь джойстиком и поворачивайте взгляд вторым пальцем.</p><h3>Где хранится план</h3><p>Черновик хранится в этом браузере. Для обмена нажмите кнопку с дискетой и отправьте сохранённый JSON. Кнопка с папкой откроет проект. На другом устройстве понадобится этот файл.</p>';
+ $('help').showModal();$('help').scrollTop=0;return
+ }
+
+ $('help').innerHTML='<div class="line"><h2>Работа с планом</h2>'+btn('close','close','','Закрыть')+'</div><h3>Перестановка</h3><p>Перетащите предмет из каталога или щёлкните по карточке и затем по плану. Свойства выбранного предмета находятся справа. Круг над ним поворачивает, нижний меняет габариты. <kbd>R</kbd> — поворот на 90°, <kbd>Del</kbd> — удалить, <kbd>Ctrl+D</kbd> — создать копию. С зажатым Alt передвижение свободное, с Shift — вдоль одной оси.</p><h3>Несколько предметов и группы</h3><p>Обведите предметы целиком, начав с пустого места. Для рамки поверх настила или ковра нажмите <kbd>B</kbd>. Удерживая Shift или Ctrl, щёлкайте по предметам, чтобы добавлять их к выделению и убирать из него. Для исходной кухни выберите любой её модуль и нажмите «Выделить кухню».</p><p>Перетащите за любой выделенный предмет или используйте стрелки. <kbd>Ctrl+G</kbd> создаёт группу, <kbd>Ctrl+Shift+G</kbd> разбирает её. Имя меняется справа. Группы сохраняются в проекте и доступны в разделе «Группы» на соответствующем этаже. Чтобы передвинуть один модуль отдельно, сначала разгруппируйте набор. Esc снимает выделение.</p><h3>Стены и замеры</h3><p>Для новой стены или линейки щёлкните дважды в разных точках. Концы стен можно двигать отдельно. Alt отключает перемещение связанных концов. Дверь или окно подведите к стене. Граница спальни проходит по линии собранной шторы. Кнопки «Площади» (A) и «Размеры» (D) включают подписи на плане. Размеры комнат — максимальные габариты по осям X и Y. Площадь определяется по внутреннему контуру с учётом дуг, без площади перегородок. Приблизьте план или выберите стену, чтобы увидеть длину по оси с учётом проёмов. При перемещении перегородки с Т-образным примыканием удерживайте Alt для свободного сдвига. Новые замкнутые зоны появляются в списке справа, нажмите на строку для перехода. Ширину конкретного прохода измеряйте линейкой. Переместите название, если оно оказалось на стене.</p><h3>Обзор</h3><p>В разделе «Планировка» выбранный вид отмечен серым. «Общий план» показывает обе юрты и террасу. Включите «Площади на плане», чтобы видеть площади и на чертеже, и в карточках юрт. Нажмите на заголовок со стрелкой, чтобы свернуть или развернуть раздел.</p><p>Колесо меняет масштаб, пробел и мышь сдвигают план. <kbd>F</kbd> скрывает панели, <kbd>0</kbd> возвращает весь план. В режиме «Внутри» используйте WASD или стрелки и мышь. Это эскиз. Высоты, проходы и коллизии требуют проверки.</p><h3>Сравнение планов</h3><p>Кнопка «Сравнить» рядом с этажами и галочка «Исходный план» в разделе «Вид плана» показывают состояние на момент открытия файла или восстановления черновика. Удерживайте <kbd>Tab</kbd> над планом для временного переключения. При вводе текста Tab по-прежнему переводит фокус.</p><p>Сине-серые контуры показывают, где раньше находились предметы и стены. Новые предметы отмечены зелёным. Регулятор задаёт прозрачность, а «Только изменения» скрывает совпадающие контуры. Включите «Площади», чтобы увидеть разницу в м² и таблицу изменившихся комнат. Знак плюс означает увеличение. Площади округлены до сотых. Для разделённых и объединённых помещений проверьте расположение подписей.</p><p>«Зафиксировать текущий план» заменяет основу сразу для двух этажей. Можно вернуться к сравнению с моментом открытия. Сохранение JSON оставляет основу прежней. При новом открытии сравнение начинается заново. «Мои правки» по-прежнему показывает отличия от первоначального проекта юрт.</p><h3>Скриншот для визуализации</h3><p>Выберите ракурс в режиме «Модель 3D» или «Внутри». Нажмите «Скриншот» или <kbd>P</kbd>. PNG сохранит текущие пропорции, масштаб и видимость крыши без панелей редактора. Длинная сторона кадра — до 3840 пикселей. В браузерах без выбора файла снимок попадёт в загрузки.</p><p>В режиме 2D клавиша <kbd>P</kbd> сохраняет видимый фрагмент плана с включёнными подписями. Для всего плана выберите «⋯» → «Скачать план PNG».</p><h3>Работа вместе</h3><p>Переименуйте вариант слева вверху. При первом сохранении выберите папку и имя файла в окне браузера. Повторное сохранение обновляет выбранный JSON. Для отдельной копии выберите «⋯» → «Сохранить вариант…». Если браузер скачивает файлы автоматически, ищите JSON в загрузках. Заметки и размеры входят в файл. Локальный черновик виден только в этом браузере.</p>';
+ $('help').showModal()
+}
+function act(ac){
+ if(ac.startsWith('panel-')){showPanel(ac.slice(6));return}
+ if(drawer.open&&(/^(tool-|mode-|go-|focus-|room-|selectset-|choose-)/.test(ac)||['place','copy','del','deselect','snapshot','changes','help'].includes(ac)))hidePanel();
+
+ if(ac==='more'){$('menu').classList.toggle('on');return}
+ if(ac.startsWith('mode-')){if(mode=='plan'&&level&&ac==='mode-cube'){cameraView.cube='loft';slice=false;roof=false;Object.assign(orbit,{x:1.55,y:1.15,z:2.48,yaw:110,el:58,range:6.8})}changeMode(ac.slice(5));return}
+ if(ac.startsWith('tool-')){setTool(ac.slice(5));return}
+ if(ac.startsWith('go-')){go(ac.slice(3));return}
+ if(ac.startsWith('room-')){roomFocus(ac.slice(5));return}
+ if(ac.startsWith('focus-')||ac.startsWith('jump-')){fit(ac.split('-')[1]);return}
+ if(ac.startsWith('selectset-')){
+  const o=get(ac.slice(10));if(!o)return;
+  tool='select';anchor=null;topUI();const b=boundsOf(expandMembers([o]));
+  V.x=b.cx;V.y=b.cy;V.k=clamp(Math.min((W-80)/(b.w+1),(H-155)/(b.d+1.6)),4,170);choose(o.id);return
+ }
+ if(ac.startsWith('choose-')){$('help').close();let o=get(ac.slice(7));if(mode!='plan')changeMode('plan');level=+!!isUp(o);tool='select';topUI();V.x=o.x;V.y=o.y;V.k=Math.min(145,Math.max(fullScale*1.35,Math.min(W,H)/(Math.max(o.w,o.d)+3)));choose(o.id);return}
+ let o=selected();
+ switch(ac){
+ case'compare':setComparison(!compareOn);break;
+ case'pin-plan':replaceReference();break;
+ case'opening-plan':replaceReference(true);break;
+ case'areas':case'dims':if(ac==='areas')showAreas=!showAreas;else showDims=!showDims;keepView();toggles();draw();break;
+
+ case'undo':undo();break;case'redo':undo(false);break;
+ case'open':openFile();break;case'save':save();break;case'saveas':save(true);break;
+ case'snapshot':case'snapshot-menu':screenshot();break;
+ case'releases':showReleases();break;case'changes':changes();break;case'export':exportPNG();break;case'help':help();break;case'close':$('help').close();break;
+ case'reset':if(confirm('Вернуть исходный план? Файлы на диске не изменятся.')){dirty=false;switchFile(fresh(),null,'');mark()}break;
+ case'deselect':choose();break;
+ case'collapse':document.body.classList.toggle('full');break;
+ case'floor0':case'floor1':level=ac=='floor1'?1:0;setTool('select');if(level)fit('loft');else fit();break;
+ case'kitchenSet':showItems(kitchenSet());break;
+ case'group':groupAction();break;
+ case'ungroup':groupAction(true);break;
+ case'rot':if(multi()){adjustSet(0,0,true);break}if(o&&!o.bound&&!o.host)changeField('a',(o.a+90)%360);break;
+ case'flip':case'rev':changeField(ac,!o[ac]);break;
+ case'copy':dup();break;case'del':del();break;
+ case'in':zoom(1.23);break;case'out':zoom(1/1.23);break;
+ case'fit':if(mode=='plan')fit();else if(mode=='cube'){cameraView.cube='';updateNavigation();Object.assign(orbit,{x:(p.gap+6)/2,y:-1,z:.58,yaw:-80,el:51,range:21.3});render3()}else go('home');break;
+ case'place':setTool('camera');toast('Укажите точку обзора на плане');break;
+ case'roof':roof=!roof;if(roof)slice=false;worldDirty=true;topUI();render3();break;
+ case'slice':slice=!slice;if(slice)roof=false;worldDirty=true;topUI();render3();break
+ }
+}
+document.onclick=e=>{
+ let b=e.target.closest('button');if(b?.dataset.ac!='more')$('menu').classList.remove('on');
+ if(!b)return;let {ac,type,color}=b.dataset;
+ if(ac)act(ac);else if(type){hidePanel();setTool(type=='measure'?'ruler':type);toast(type=='wall'||type=='measure'?'Укажите две точки на плане':'Выберите место на плане · Esc для отмены',1800)}
+ else if(color)changeField('c',color)
+};
+$('layers').onchange=e=>{if(e.target.value){go(e.target.value);glc.focus()}e.target.value=''};
+let mouseFocus=true;
+document.addEventListener('pointerdown',()=>{mouseFocus=true},true);
+document.addEventListener('keydown',e=>{
+ if($('help').open||drawer.open)return;
+ let input=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName),k=e.code,ctrl=e.ctrlKey||e.metaKey;
+ if(k==='Tab'){
+  const target=document.activeElement,canvas=target===board||target===document.body;
+  if(mode==='plan'&&!e.altKey&&!ctrl&&!e.shiftKey&&mouseFocus&&(canvas||!input||target.type==='checkbox'||target.type==='range')){
+   e.preventDefault();if(!e.repeat)setPeek(true);return
+  }
+  mouseFocus=false;return
+ }
+ if(ctrl&&k=='KeyS'){e.preventDefault();document.activeElement?.blur();save(e.shiftKey);return}
+ if(input){if(k=='Escape'||(k=='Enter'&&document.activeElement.tagName!=='TEXTAREA'))document.activeElement.blur();return}
+ if(k=='Escape'){if(mode=='plan')cancel();else changeMode('plan');$('menu').classList.remove('on');return}
+ if(drag)return;
+ if(ctrl&&k==='KeyG'&&mode==='plan'){e.preventDefault();if(!e.repeat)groupAction(e.shiftKey);return}
+ if(ctrl&&['KeyZ','KeyY','KeyD','KeyO'].includes(k)){e.preventDefault();act(k=='KeyD'?'copy':k=='KeyO'?'open':k=='KeyZ'&&!e.shiftKey?'undo':'redo');return}
+ if(ctrl)return;
+ if(k==='KeyP'&&!e.altKey&&!e.shiftKey){e.preventDefault();if(!e.repeat)screenshot();return}
+ if(k=='KeyF'){act('collapse');return}if(k=='Digit0'){act('fit');return}
+ if(mode=='walk'){if(k.startsWith('Arrow')||['KeyA','KeyS','KeyD','KeyW','KeyQ','KeyE','ShiftLeft'].includes(k)){e.preventDefault();keys[k]=true}return}
+ if(mode!='plan')return;
+ if(k=='Space'){space=true;e.preventDefault();return}
+ let ac={KeyB:'tool-box',KeyA:'areas',KeyD:'dims',KeyW:'tool-wall',KeyV:'tool-select',KeyM:'tool-ruler',KeyN:'tool-note',KeyR:'rot',Delete:'del',Backspace:'del'}[k];if(ac){e.preventDefault();act(ac);return}
+ let o=selected();if(k.startsWith('Arrow')&&o&&!o.bound){e.preventDefault();let s=e.shiftKey?.1:.01;if(multi()){adjustSet(s*((k=='ArrowRight')-(k=='ArrowLeft')),s*((k=='ArrowDown')-(k=='ArrowUp')));return}edit(()=>{let js=o.t=='wall'?joints(o):[];o.x+=s*((k=='ArrowRight')-(k=='ArrowLeft'));o.y+=s*((k=='ArrowDown')-(k=='ArrowUp'));if(opening(o))attach(o,o.x,o.y);connect(o,js)})}
+});
+window.onkeyup=e=>{if(e.code==='Tab')setPeek(false);delete keys[e.code];if(e.code=='Space')space=false};
+window.onblur=()=>{keys={};space=false;setPeek(false)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPeek(false)});
+function resize(){let w=$('work').clientWidth,h=$('work').clientHeight;let fitted=V.k===fullScale;
+ const rotated=initialized&&compact.matches&&Math.abs(W-w)>45;
+ W=w;H=h;
+ if(rotated&&mode==='plan'){fit(planView);return}
+ if(mode=='plan'&&(!initialized||fitted&&planView==='all'))fit();else draw();initialized=true}
+// Touch layout shares the same project, edit history and renderer as desktop.
+const compact=matchMedia('(max-width:1100px), (pointer:coarse) and (max-width:1400px)');
+const drawer=$('sheet'),pad=$('walkPad'),stick=pad.firstElementChild;
+let panelHome=null,padId=null;
+const panelNames={info:'Параметры',tools:'Инструменты',library:'Каталог'};
+function hidePanel(){
+ if(panelHome){const {node,home}=panelHome;home.replaceWith(node);panelHome=null}
+ if(drawer.open)drawer.close()
+}
+function showPanel(id){
+ hidePanel();const node=$(id),home=document.createComment(id);
+ panelHome={node,home};node.replaceWith(home);drawer.append(node);
+ $('sheetTitle').textContent=id==='info'&&selected()?'Свойства объекта':panelNames[id];
+ drawer.showModal();drawer.scrollTop=0
+}
+drawer.oncancel=e=>{e.preventDefault();hidePanel()};
+drawer.onclick=e=>{if(e.target===drawer){
+ const b=drawer.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hidePanel()
+}};
+function touchBar(){
+ document.body.classList.toggle('walking',mode==='walk');
+ pad.hidden=mode!=='walk';
+ if(!compact.matches){$('dock').replaceChildren();$('spotsBar').replaceChildren();$('touchTip').replaceChildren();return}
+ $('dock').innerHTML=(mode==='plan'?btn('panel-library','plus','Каталог'):btn('mode-plan','plan','План 2D'))+
+ btn('panel-tools',mode==='plan'?'ruler':'shot',mode==='plan'?(innerWidth<365?'Правка':'Инструменты'):'Вид')+
+ btn('panel-info','level','Параметры')+btn('fit','fit',mode==='walk'?'Кухня':mode==='cube'?'Вся модель':'Весь план');
+ $('spotsBar').innerHTML=mode!=='plan'?'':[['A','Жилая'],['hall','Тамбур'],['B','Гостевая'],['patio','Терраса']].map(([id,t])=>btn('focus-'+id,null,t)).join('');
+ updateNavigation();touchHint()
+}
+function touchHint(){
+ if(!compact.matches)return;
+ const b=$('dock').querySelector('[data-ac=panel-info]'),o=selected(),t=$('touchTip');
+ if(b){b.classList.toggle('marked',!!o);b.querySelector('span').textContent=o?'Свойства':mode==='plan'?'Параметры':'Ракурсы'}
+ const prompt=mode==='plan'&&(tool!=='select'||o);
+ t.classList.toggle('prompt',!!prompt);
+ if(mode==='cube')t.textContent='Вращайте пальцем · Масштаб двумя пальцами';
+ else if(mode==='walk')t.textContent='Джойстик для шага, свайп для поворота';
+ else if(tool!=='select'){
+  t.textContent=({wall:anchor?'Укажите конец стены':'Укажите начало стены',ruler:anchor?'Укажите конец замера':'Укажите начало замера',note:'Укажите место заметки',camera:'Выберите точку обзора',pan:'Сдвиг плана',box:'Обведите предметы рамкой'})[tool]||('Выберите место · '+(cat[tool]?.name||''));
+  t.insertAdjacentHTML('beforeend',btn('tool-select','close','','Отмена'))
+ }else if(o){
+  t.textContent=multi()?'Выбрано · '+members().length:o.name.slice(0,36);
+  t.insertAdjacentHTML('beforeend',btn('panel-info',null,'Свойства')+btn('deselect','close','','Снять выделение'))
+ }else t.textContent=innerWidth<365?'Масштаб двумя пальцами':'Двигайте план пальцем · Масштаб двумя пальцами';
+}
+$('sheetClose').onclick=hidePanel;
+function stopStick(){
+ padId=null;stick.style.transform='';
+ for(const k of ['KeyW','KeyS','KeyA','KeyD'])delete keys[k]
+}
+function steer(e){
+ if(padId!==e.pointerId)return;
+ const b=pad.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
+ const f=Math.min(1,(b.width/2-22)/Math.max(1,dist(x,y)));
+ stick.style.transform='translate('+x*f+'px,'+y*f+'px)';
+ const speed=v=>Math.abs(v)<4?0:Math.min(1,Math.abs(v)/30);
+ keys.KeyW=y<0?speed(y):0;keys.KeyS=y>0?speed(y):0;
+ keys.KeyA=x<0?speed(x):0;keys.KeyD=x>0?speed(x):0
+}
+pad.onpointerdown=e=>{if(padId!==null)return;padId=e.pointerId;pad.setPointerCapture(padId);steer(e)};
+pad.onpointermove=steer;
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId===padId)stopStick()};
+window.addEventListener('blur',stopStick);
+function touchSurface(surface){
+ const isPlan=surface===board,points=new Map();
+ let pending=null,gesture=false;
+ const down=surface.onpointerdown,move=surface.onpointermove,up=surface.onpointerup,abort=surface.onpointercancel;
+ function pair(){
+  const [a,b]=points.values(),rect=surface.getBoundingClientRect();
+  return {x:(a.clientX+b.clientX)/2-rect.left,y:(a.clientY+b.clientY)/2-rect.top,d:Math.max(5,dist(a.clientX-b.clientX,a.clientY-b.clientY))}
+ }
+ surface.onpointerdown=e=>{
+  if(e.pointerType!=='touch'){down(e);return}
+  e.preventDefault();surface.setPointerCapture(e.pointerId);
+  points.set(e.pointerId,e);
+  if(points.size>1||gesture){
+   if(!gesture){if(isPlan&&drag)abort(e);if(!isPlan)orbitDrag=null}
+   pending=null;gesture=true;return
+  }
+  if(!isPlan){down(e);return}
+  const id=e.target.closest('[data-id]')?.dataset.id;
+  // A swipe on an unselected item pans. Tap once to select, then drag to edit.
+  if(tool==='select'&&(!id||!picked.has(id))||!['select','box','pan'].includes(tool)){
+   pending={event:e,id,x:e.clientX,y:e.clientY};return
+  }
+  down(e)
+ };
+ surface.onpointermove=e=>{
+  if(e.pointerType!=='touch'){move(e);return}
+  if(!points.has(e.pointerId))return;
+  const before=points.size===2?pair():null;
+  points.set(e.pointerId,e);
+  if(gesture){
+   if(!before)return;
+   const after=pair(),f=after.d/before.d;
+   if(isPlan){
+    const q=pt(before.x,before.y);V.k=clamp(V.k*f,5,850);
+    V.x=q.x-(after.x-W/2)/V.k;V.y=q.y-(after.y-H/2)/V.k;draw()
+   }else{
+    if(mode==='cube'){
+     const a=orbit.yaw*r,dx=after.x-before.x,dy=after.y-before.y;
+     orbit.x+=(Math.sin(a)*dx+Math.cos(a)*dy)*orbit.range/W;
+     orbit.y+=(-Math.cos(a)*dx+Math.sin(a)*dy)*orbit.range/W
+    }
+    zoom3(f)
+   }
+   return
+  }
+  if(pending){
+   if(dist(e.clientX-pending.x,e.clientY-pending.y)<7)return;
+   drag={pan:true,x:pending.x,y:pending.y,v:{...V}};pending=null
+  }
+  move(e)
+ };
+ function finish(e,cancelled){
+  if(e.pointerType!=='touch'){(cancelled?abort:up)(e);return}
+  if(!points.delete(e.pointerId))return;
+  if(gesture){if(!points.size)gesture=false;return}
+  const tap=pending;pending=null;
+  if(cancelled){abort(e);return}
+  if(tap){
+   if(tool==='select')choose(tap.id||'');
+   else{down(tap.event);if(anchor){mouse=null;draw()}touchHint()}
+  }else up(e)
+ }
+ surface.onpointerup=e=>finish(e,false);
+ surface.onpointercancel=surface.onlostpointercapture=e=>{if(e.pointerType==='touch'&&points.has(e.pointerId))finish(e,true);else if(e.type==='pointercancel'&&e.pointerType!=='touch')abort(e)};
+ window.addEventListener('blur',()=>{if(points.size){points.clear();pending=null;gesture=false;abort()}})
+}
+touchSurface(board);touchSurface(glc);
+compact.addEventListener('change',()=>{hidePanel();stopStick();topUI();info();resize()});
+
+let initialized=false;sync();baseline=copy(p);
+try{let draft=localStorage.getItem(ukey);if(draft){p=validate(draft);dirty=true}}catch{restoreError=true}
+sync();startComparison();menu();catalog();topUI();areaCache=areas();info();title();orbit.yaw=-80;resize();new ResizeObserver(resize).observe($('work'));requestAnimationFrame(tick);
+if(restoreError)toast('Не удалось загрузить черновик. Можно открыть проект JSON.');
+</script></body></html>
+
